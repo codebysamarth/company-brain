@@ -1,0 +1,113 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.cer
+*.p12
+*.pfx
+
+# Testing & Coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+
+# MyPy & Typing
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# IDE & Editor artifacts
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Operating System files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+
+# Celery & background tasks
+celerybeat-schedule
+celerybeat.pid
+
+# Local data volumes & databases (Docker binds)
+postgres_data/
+qdrant_data/
+redis_data/
+*.db-wal
+*.db-shm
+*.sqlite3-journal
+
+# Logs & scratch files
+*.log
+scratch/
+tmp/
+temp/
+chunks_output.json
+*.dump
+.cache/
+hf_models/
+
+# Office temporary lock files (e.g. Word)
+~$*.docx
+
+# Agent skills
+.agents/skills/ppt-master/
+
+# Graphify local cost tracking & internal caches
+graphify-out/cost.json
+graphify-out/cache/
+graphify-out/converted/
+graphify-out/[0-9][0-9][0-9][0-9]-*/
+graphify-out/.*
+
+# Code knowledge graph (graphify): stays local
+graphify-out/
+.graphifyignore
+
+# Team keys and tunnel URL (scripts/serve_public.py)
+.secrets/
+celerybeat-schedule.*
+logs/

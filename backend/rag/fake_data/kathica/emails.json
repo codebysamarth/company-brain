@@ -1,0 +1,79 @@
+[
+  {
+    "source_type": "email", "source_document_id": "kathica-email-001",
+    "title": "PO-2026-118: revised delivery date for sandalwood oil",
+    "author": "Suresh Gowda <dispatch@mysorearomatics.example>", "timestamp": "2026-10-27T10:05:00+05:30",
+    "content": "Dear Mr. Vikram,\n\nWe regret to inform you that delivery of your order PO-2026-118 (25 kg East Indian Sandalwood Oil) will be delayed. Our main steam distillation unit developed a boiler fault last week and the replacement part is coming from Chennai. We now expect to dispatch on 17 November, reaching Pune on 19 November.\n\nThe agreed price of Rs 1,65,000 per kg is unchanged. If you need a part shipment urgently, we can release 3 kg from existing stock on 5 November.\n\nWe apologise for the inconvenience.\n\nRegards,\nSuresh Gowda\nDispatch Manager, Mysore Aromatics",
+    "metadata": {"to": ["vikram@kathica.in"], "cc": ["purchase@kathica.in"], "thread_id": "po-2026-118"}
+  },
+  {
+    "source_type": "email", "source_document_id": "kathica-email-002",
+    "title": "Quotation: East Indian sandalwood oil, 10 kg",
+    "author": "Imran Siddiqui <sales@kannaujattar.example>", "timestamp": "2026-10-27T15:20:00+05:30",
+    "content": "Dear Vikram ji,\n\nThank you for your enquiry. Please find our quotation:\n\nProduct: East Indian Sandalwood Oil (Santalum album), steam distilled\nQuantity: 10 kg (minimum order 5 kg)\nRate: Rs 1,95,000 per kg plus 18% GST\nDelivery: 5 working days to Pune by insured courier\nPayment: 50% advance, balance before dispatch\nSantalol content: 86% (GC-MS report attached)\n\nA 50 ml sample has been sent by Blue Dart, AWB 70814456321.\n\nWarm regards,\nImran Siddiqui\nKannauj Attar House",
+    "metadata": {"to": ["vikram@kathica.in"], "thread_id": "kannauj-quote"}
+  },
+  {
+    "source_type": "email", "source_document_id": "kathica-email-003",
+    "title": "Service advisory: West Bengal delivery delays (Durga Puja)",
+    "author": "Shipfast Logistics Key Accounts <keyaccounts@shipfast.example>", "timestamp": "2026-10-26T18:45:00+05:30",
+    "content": "Dear Kathica team,\n\nDue to the Durga Puja festive volume and staff leave, our Kolkata hub has a backlog of about 40,000 shipments. Deliveries to West Bengal pin codes are currently running 4 to 6 days behind the promised date. We expect normal service by 10 November.\n\nRecommendations: avoid COD for West Bengal during this period, and inform customers of the delay proactively. RTO charges for West Bengal shipments created between 20 October and 10 November will be waived at 50%.\n\nYour account manager: Nikhil Bose, +91 98300 00000.\n\nShipfast Logistics",
+    "metadata": {"to": ["arjun@kathica.in", "ops@kathica.in"], "thread_id": "shipfast-wb-advisory"}
+  },
+  {
+    "source_type": "email", "source_document_id": "kathica-email-004",
+    "title": "Action needed: KS-CHA-100 listing documents",
+    "author": "Neha Batra <category.bath@nykaa.example>", "timestamp": "2026-10-26T12:00:00+05:30",
+    "content": "Hi Kabir,\n\nYour new listing 'Kathica Activated Charcoal & Tea Tree Bathing Bar 100g' is on hold. To activate it we need:\n1. A batch-wise Certificate of Analysis (pH, moisture, free alkali, microbial limits) for the batch you will ship to our warehouse.\n2. The full INCI ingredient list in descending order of concentration.\n\nThe Diwali storefront locks on 4 November, so please upload both to the seller portal by then.\n\nThanks,\nNeha Batra\nCategory Manager, Bath & Body",
+    "metadata": {"to": ["kabir@kathica.in"], "thread_id": "nykaa-cha-100"}
+  },
+  {
+    "source_type": "email", "source_document_id": "kathica-email-005",
+    "title": "My soap is sweating??",
+    "author": "Priya Menon <priya.menon.blr@example.com>", "timestamp": "2026-10-24T10:50:00+05:30",
+    "content": "Hi,\n\nI ordered the Goat Milk & Honey soap (order KT-58231). When I opened it today the bar was wet and sticky with little drops all over it, like it was sweating. I have used your Neem soap before and it was never like this. Is this one expired or a fake?\n\nPriya",
+    "metadata": {"to": ["support@kathica.in"], "thread_id": "kt-58231"}
+  },
+  {
+    "source_type": "email", "source_document_id": "kathica-email-006",
+    "title": "Re: My soap is sweating??",
+    "author": "Sana Qureshi <support@kathica.in>", "timestamp": "2026-10-24T13:15:00+05:30",
+    "content": "Hi Priya,\n\nThank you for writing in, and sorry for the surprise. Your bar is genuine and not expired: it is from batch KB-2610-02, made on 2 October, and our bars are good for 24 months.\n\nWhat you are seeing is called glycerin dew. Our Goat Milk & Honey bar is rich in natural glycerin, which draws moisture from the air. Our new plastic wrapper traps that moisture, so droplets form on the bar. It is completely safe to use, but we know it is not the experience you paid for, and we are moving this soap back to paper packaging.\n\nWe would like to send you a fresh bar free of charge, or refund you in full, whichever you prefer. You don't need to return anything.\n\nWarmly,\nSana\nKathica Customer Care",
+    "metadata": {"to": ["priya.menon.blr@example.com"], "thread_id": "kt-58231"}
+  },
+  {
+    "source_type": "email", "source_document_id": "kathica-email-007",
+    "title": "Diwali gifting for 500 employees",
+    "author": "Lavanya Joshi <hr@zentrix.example>", "timestamp": "2026-10-27T17:10:00+05:30",
+    "content": "Hello Kathica team,\n\nWe are Zentrix Software in Hinjewadi, Pune. We are looking for a sustainable Diwali gift for 500 employees and loved your Festive Gift Box. Could you share:\n- Bulk pricing for 500 boxes\n- Whether you can add a sleeve with our logo\n- Delivery to our Hinjewadi Phase 2 office by 5 November\n\nRegards,\nLavanya Joshi\nHR Business Partner, Zentrix Software",
+    "metadata": {"to": ["hello@kathica.in"], "cc": ["kabir@kathica.in"], "thread_id": "zentrix-gifting"}
+  },
+  {
+    "source_type": "email", "source_document_id": "kathica-email-008",
+    "title": "Re: Diwali gifting for 500 employees: quotation",
+    "author": "Kabir Shah <kabir@kathica.in>", "timestamp": "2026-10-28T11:30:00+05:30",
+    "content": "Dear Lavanya,\n\nThank you for thinking of Kathica. Our quotation for 500 Festive Gift Boxes (4 handmade bars each):\n\n- Rs 950 per box (MRP Rs 1,199)\n- Custom printed sleeve with the Zentrix logo: Rs 45 per box\n- Free delivery to Hinjewadi Phase 2\n- Total: Rs 4,97,500 plus 18% GST\n- Terms: 50% advance with the PO, balance on delivery\n\nTo deliver by 5 November we need your logo artwork (vector file) by 30 October. Note that during Diwali some boxes may contain Rose & Kaolin in place of Sandalwood & Turmeric.\n\nBest regards,\nKabir Shah\nGrowth & Marketing, Kathica",
+    "metadata": {"to": ["hr@zentrix.example"], "thread_id": "zentrix-gifting"}
+  },
+  {
+    "source_type": "email", "source_document_id": "kathica-email-009",
+    "title": "Calibration certificate CAL-ESS-2610-221 (DS-852, Chakan)",
+    "author": "Essae Service Pune <service.pune@essae.example>", "timestamp": "2026-10-27T13:05:00+05:30",
+    "content": "Dear Mr. Arjun,\n\nPlease find attached calibration certificate CAL-ESS-2610-221 for weighing scale model DS-852, serial ES852-77120, at your Chakan unit, calibrated on 27 October 2026.\n\nAs-found error: -3.2% at 5 kg (out of tolerance). As-left error: +0.08% at 5 kg (within the 0.1% tolerance). Load cell re-zeroed and span adjusted. Next calibration due: 12 November 2026, as per your monthly schedule.\n\nRegards,\nEssae Service Centre, Pune",
+    "metadata": {"to": ["arjun@kathica.in"], "cc": ["rhea@kathica.in"], "thread_id": "essae-cal-2610"}
+  },
+  {
+    "source_type": "email", "source_document_id": "kathica-email-010",
+    "title": "Order confirmation: 1,000 gift box outer cartons",
+    "author": "Deepak Patil <orders@puneprintpack.example>", "timestamp": "2026-10-30T09:30:00+05:30",
+    "content": "Dear Vikram,\n\nWe confirm your order PO-2026-133 for 1,000 Festive Gift Box outer cartons (3-ply, 4-colour print, matte lamination, your artwork v3) at Rs 38 per carton, total Rs 38,000 plus GST.\n\nDelivery to Chakan MIDC on 5 November by 11 am.\n\nRegards,\nDeepak Patil\nPune Printpack",
+    "metadata": {"to": ["vikram@kathica.in"], "thread_id": "po-2026-133"}
+  },
+  {
+    "source_type": "email", "source_document_id": "kathica-email-011",
+    "title": "Diwali holidays, bonus and dispatch schedule",
+    "author": "Meera Kulkarni <meera@kathica.in>", "timestamp": "2026-10-29T18:00:00+05:30",
+    "content": "Hi everyone,\n\nA few things for Diwali week:\n\n1. Holidays: office and factory closed on 9 and 10 November. Last dispatch before Diwali is 7 November, 4 pm. Dispatch resumes 11 November.\n2. Diwali bonus: one month's basic salary for everyone who joined before 1 August, pro-rata for later joiners. It will be paid with the October salary on 31 October.\n3. Team lunch: 6 November, 1 pm, Vaishali on FC Road (Sana has the details in #social).\n\nThank you for an intense month: the KB-2610-07 scrap, the sandalwood oil delay and the glycerin dew complaints were handled quickly and honestly. That is how we want to work.\n\nMeera",
+    "metadata": {"to": ["team@kathica.in"], "thread_id": "diwali-2026"}
+  }
+]

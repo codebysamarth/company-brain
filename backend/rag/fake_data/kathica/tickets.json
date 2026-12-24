@@ -1,0 +1,86 @@
+[
+  {
+    "source_type": "ticketing", "source_document_id": "KTH-1042",
+    "title": "Batch KB-2610-07 failed final QC: pH 10.4 (spec 9.0-10.0)",
+    "author": "Arjun Deshpande", "timestamp": "2026-10-26T09:40:00+05:30",
+    "content": "Batch KB-2610-07, Sandalwood & Turmeric (KS-SAN-100), 1,200 bars, mixed 24 September on Line 1, cured 4 weeks. Final QC before packing: pH 10.4, spec is 9.0-10.0. Batch placed on QC hold at Chakan.\n\nComment (Rhea Fernandes, QC): Re-test of 5 bars from different trays: 10.3, 10.4, 10.4, 10.5, 10.2. Formula unchanged (5% superfat). Root cause: Line 1 lye scale Essae DS-852 reads 3.2% low against the 5 kg reference weight, so about 3% extra NaOH went into the batch. Scale calibration due 12 October was missed. Neighbouring batches KB-2610-05 and KB-2610-08 tested at 9.6 and are fine.\n\nComment (Meera Kulkarni): Scrap all 1,200 bars, do not sell as seconds. Write-off approx Rs 1.1 lakh at cost. Gift boxes to use 800 bars from KB-2609-14 and Rose & Kaolin for the remaining 400 boxes.\n\nComment (Arjun Deshpande): 1,200 bars destroyed on 28 October, destruction logged in the scrap register (entry SCR-2610-04, witnessed by Rhea). Linked: KTH-1043 (scale calibration). Closing.",
+    "metadata": {"priority": "high", "status": "closed", "tags": ["qc", "batch-hold", "sandalwood", "ph"], "comments_count": 3}
+  },
+  {
+    "source_type": "ticketing", "source_document_id": "KTH-1043",
+    "title": "Line 1 lye scale out of calibration, monthly calibration missed",
+    "author": "Rhea Fernandes", "timestamp": "2026-10-26T14:10:00+05:30",
+    "content": "Line 1 weighing scale (Essae DS-852, asset ID CHK-EQ-014) reads 3.2% low against the 5 kg reference weight. Last calibration 14 September; calibration due 12 October was not done because the maintenance calendar reminder went to a former employee's email. Scale tagged OUT OF USE.\n\nComment (Arjun Deshpande): Essae technician booked for 27 October 10 am.\n\nComment (Arjun Deshpande): Recalibrated on 27 October. Certificate CAL-ESS-2610-221 uploaded to the QC folder. Error now within 0.1%. Line 1 back in production 27 October 2 pm. Calibration reminders moved to the shared ops@kathica.in calendar. New rule: weekly check against the 5 kg reference weight every Monday, full calibration monthly. Next full calibration 12 November.",
+    "metadata": {"priority": "high", "status": "resolved", "tags": ["equipment", "calibration", "line-1"], "comments_count": 2}
+  },
+  {
+    "source_type": "ticketing", "source_document_id": "KTH-1044",
+    "title": "Goat Milk & Honey bar arrived wet and sticky",
+    "author": "Priya Menon (customer)", "timestamp": "2026-10-24T11:05:00+05:30",
+    "content": "Order KT-58231, delivered to Bengaluru on 23 October. Customer: 'I opened the Goat Milk & Honey soap and it is wet and sticky, with little drops all over it like it is sweating. Is it expired or fake?'\n\nComment (Sana Qureshi): Bar is from batch KB-2610-02, made 2 October, well within shelf life (24 months). Cause is glycerin dew: Goat Milk & Honey is wrapped in the new BOPP film since 12 October, which traps moisture. Bar is safe to use. Offered replacement or refund per the glycerin dew policy; customer chose a replacement, shipped as order KT-58907.",
+    "metadata": {"priority": "normal", "status": "resolved", "tags": ["glycerin-dew", "goat-milk-honey", "packaging", "replacement"], "comments_count": 1}
+  },
+  {
+    "source_type": "ticketing", "source_document_id": "KTH-1045",
+    "title": "Amazon review risk: 'soap is melting in the box' (Goat Milk & Honey)",
+    "author": "Sana Qureshi", "timestamp": "2026-10-27T10:30:00+05:30",
+    "content": "Amazon order 408-1123344-5520011. Customer left a 2-star review: 'Soap was melting inside the plastic wrapper, very disappointing for the price.' Same glycerin dew issue as KTH-1044, BOPP-wrapped Goat Milk & Honey.\n\nComment (Sana Qureshi): Contacted the customer through Amazon buyer messaging, explained glycerin dew, offered full refund without return. Customer accepted the refund and updated the review to 4 stars. Total glycerin dew tickets this week: 23. Packaging reverting to kraft paper from the next packing run (decision by Meera, see #customer-support).",
+    "metadata": {"priority": "normal", "status": "resolved", "tags": ["glycerin-dew", "amazon", "review", "refund"], "comments_count": 1}
+  },
+  {
+    "source_type": "ticketing", "source_document_id": "KTH-1046",
+    "title": "West Bengal deliveries 4-6 days late, RTO rate 9%",
+    "author": "Arjun Deshpande", "timestamp": "2026-10-27T16:00:00+05:30",
+    "content": "Shipfast Logistics reports a Durga Puja backlog at the Kolkata hub. West Bengal shipments are 4-6 days late. RTO (return to origin) rate for West Bengal is 9% in October against 3% normally, mostly COD orders refused after late delivery. Each RTO costs about Rs 140 in two-way freight.\n\nAction: until 10 November, prepaid West Bengal orders go via Delhivery; COD disabled for West Bengal pin codes (700xxx-743xxx) on kathica.in checkout. Support to show a delay banner on the tracking page for West Bengal orders.\n\nComment (Sana Qureshi): Banner live. 31 'where is my order' tickets from West Bengal this week, all answered with the delay macro.",
+    "metadata": {"priority": "high", "status": "in_progress", "tags": ["shipping", "shipfast", "west-bengal", "rto", "cod"], "comments_count": 1}
+  },
+  {
+    "source_type": "ticketing", "source_document_id": "KTH-1047",
+    "title": "Sandalwood oil PO-2026-118 delayed 3 weeks by Mysore Aromatics",
+    "author": "Vikram Iyer", "timestamp": "2026-10-27T12:15:00+05:30",
+    "content": "PO-2026-118: 25 kg East Indian sandalwood oil from Mysore Aromatics at Rs 1,65,000/kg, original delivery 29 October, now 19 November (distillation unit repair). Stock on hand: 6.5 kg, about 2 weeks of Sandalwood & Turmeric production at current run rate.\n\nComment (Vikram Iyer): Kannauj Attar House quote: 10 kg in 5 days at Rs 1,95,000/kg (18% higher). COA and 50 ml sample received.\n\nComment (Rhea Fernandes): Sample approved. Santalol 86% (GC report), Mysore Aromatics is 88%.\n\nComment (Meera Kulkarni): Trial order of 5 kg approved, not 10 kg. Keep the Mysore Aromatics PO open. Kannauj Attar House goes on the approved vendor list as TRIAL.\n\nComment (Vikram Iyer): PO-2026-131 raised with Kannauj Attar House for 5 kg, Rs 9,75,000 plus GST, expected 3 November.",
+    "metadata": {"priority": "high", "status": "in_progress", "tags": ["supply", "sandalwood-oil", "vendor", "purchase-order"], "comments_count": 4}
+  },
+  {
+    "source_type": "ticketing", "source_document_id": "KTH-1048",
+    "title": "Festive Gift Box received with only 3 bars",
+    "author": "Rohan Gupta (customer)", "timestamp": "2026-10-28T09:20:00+05:30",
+    "content": "Order KT-58812, Festive Gift Box (KS-GIFT-04), delivered to Mumbai. Customer: 'The box says 4 bars but there are only 3 inside, the Neem & Tulsi slot is empty.' Photo attached by customer.\n\nComment (Sana Qureshi): Box weighed 312 g at dispatch per Shipfast manifest, which matches 3 bars, so this was an assembly miss, not theft in transit. Sent the missing Neem & Tulsi bar free with a handwritten note, order KT-58960.\n\nComment (Arjun Deshpande): Adding a check-weigh step on the gift box line: every box must weigh 420-440 g (4 bars plus packaging) before sealing. Pooja Nair will own this when she joins.",
+    "metadata": {"priority": "normal", "status": "resolved", "tags": ["gift-box", "missing-item", "assembly", "qc"], "comments_count": 2}
+  },
+  {
+    "source_type": "ticketing", "source_document_id": "KTH-1049",
+    "title": "Customer reports skin rash after Charcoal & Tea Tree bar",
+    "author": "Sana Qureshi", "timestamp": "2026-10-28T15:45:00+05:30",
+    "content": "Amazon customer reports redness and itching on arms after two uses of Activated Charcoal & Tea Tree (KS-CHA-100). Escalated to QC as a possible safety issue.\n\nComment (Rhea Fernandes): Bar from batch KB-2610-03, pH 9.4, passed all QC checks, no other complaints from this batch (1,000 bars sold). Tea tree oil at 1%, within safe limits. Customer confirmed a known tea tree allergy. Not a batch defect. Recommend full refund, apology, and advising a patch test. Label at next print run will add: 'Patch test recommended for sensitive skin.'\n\nComment (Sana Qureshi): Full refund issued, customer thanked us for the quick response.",
+    "metadata": {"priority": "urgent", "status": "resolved", "tags": ["safety", "skin-reaction", "charcoal-tea-tree", "refund"], "comments_count": 2}
+  },
+  {
+    "source_type": "ticketing", "source_document_id": "KTH-1050",
+    "title": "Nykaa listing for Charcoal & Tea Tree blocked: needs COA and INCI list",
+    "author": "Kabir Shah", "timestamp": "2026-10-26T17:30:00+05:30",
+    "content": "Nykaa will not activate the KS-CHA-100 listing until we upload (1) a batch-wise Certificate of Analysis for the current batch and (2) the full INCI ingredient list in descending order. Deadline 4 November to make the Diwali storefront.\n\nComment (Rhea Fernandes): COA for KB-2610-03 prepared: pH 9.4, moisture 11%, free alkali 0.03%, microbial count within limits. INCI list: Sodium Cocoate, Sodium Olivate, Sodium Palmate, Aqua, Glycerin, Charcoal Powder, Melaleuca Alternifolia (Tea Tree) Leaf Oil, Sodium Chloride.\n\nComment (Kabir Shah): Both uploaded to the Nykaa seller portal on 28 October. Waiting for approval, usually 48 hours.",
+    "metadata": {"priority": "high", "status": "waiting", "tags": ["nykaa", "listing", "compliance", "coa", "inci"], "comments_count": 2}
+  },
+  {
+    "source_type": "ticketing", "source_document_id": "KTH-1051",
+    "title": "DIWALI15 code not applying to Festive Gift Box",
+    "author": "Sana Qureshi", "timestamp": "2026-10-29T10:00:00+05:30",
+    "content": "Three customers in pre-launch testing report DIWALI15 says 'not applicable to items in cart' when the cart has only a Festive Gift Box (Rs 1,199, above the Rs 799 minimum).\n\nComment (Kabir Shah): The Shopify discount was set to exclude the 'bundles' collection, a leftover from the Raksha Bandhan sale. Removed the exclusion. DIWALI15 now applies to every product including gift boxes, minimum order Rs 799, one use per customer, valid 1-9 November.",
+    "metadata": {"priority": "high", "status": "resolved", "tags": ["website", "discount-code", "diwali", "shopify"], "comments_count": 1}
+  },
+  {
+    "source_type": "ticketing", "source_document_id": "KTH-1052",
+    "title": "Rose & Kaolin bars broken in transit",
+    "author": "Ananya Rao (customer)", "timestamp": "2026-10-25T13:40:00+05:30",
+    "content": "Order KT-58450, 3x Rose & Kaolin Clay, delivered to Hyderabad. Two bars arrived cracked in half, outer box crushed on one corner. Customer sent unboxing photos.\n\nComment (Sana Qureshi): Damaged in transit, covered by the replacement policy (report within 48 hours with photos). Free replacement shipped, order KT-58702. Raised a damage claim with Shipfast for Rs 698.\n\nComment (Arjun Deshpande): Third crushed-box case from Hyderabad this month. Switching 3-bar and larger orders to the 5-ply carton from next week.",
+    "metadata": {"priority": "low", "status": "resolved", "tags": ["damaged-in-transit", "replacement", "packaging", "shipfast"], "comments_count": 2}
+  },
+  {
+    "source_type": "ticketing", "source_document_id": "KTH-1053",
+    "title": "Corporate gifting enquiry: Zentrix Software, 500 gift boxes",
+    "author": "Kabir Shah", "timestamp": "2026-10-28T11:00:00+05:30",
+    "content": "Zentrix Software (Pune, HR team) wants 500 Festive Gift Boxes for employee Diwali gifts, with a custom sleeve showing their logo, delivered to their Hinjewadi office by 5 November.\n\nComment (Kabir Shah): Quote sent: Rs 950 per box for 500 boxes (21% off MRP), custom printed sleeve Rs 45 per box, free delivery within Pune. Total Rs 4,97,500 plus GST. 50% advance with PO.\n\nComment (Vikram Iyer): 500 boxes fit in the 3,800 we can make, Pune Printpack can print the sleeves in 4 working days if artwork arrives by 30 October.",
+    "metadata": {"priority": "normal", "status": "waiting", "tags": ["b2b", "corporate-gifting", "quote", "gift-box"], "comments_count": 2}
+  }
+]

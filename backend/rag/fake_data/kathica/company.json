@@ -1,0 +1,32 @@
+{
+  "company": {
+    "name": "Kathica",
+    "tagline": "Slow-made soap, rooted in Ayurveda",
+    "description": "Fictional D2C brand of cold-process, small-batch bathing bars made with Indian botanicals. Test data only: every person, number and order here is invented.",
+    "founded": 2021,
+    "hq": "Pune, Maharashtra",
+    "factory": "Chakan MIDC, Pune (cold-process line, 4,000 bars/day)",
+    "channels_sold": ["kathica.in", "Amazon India", "Nykaa", "12 boutique retail partners"],
+    "products": [
+      {"sku": "KS-SAN-100", "name": "Sandalwood & Turmeric", "weight_g": 100, "mrp_inr": 349},
+      {"sku": "KS-NEE-100", "name": "Neem & Tulsi", "weight_g": 100, "mrp_inr": 299},
+      {"sku": "KS-ROS-100", "name": "Rose & Kaolin Clay", "weight_g": 100, "mrp_inr": 349},
+      {"sku": "KS-CHA-100", "name": "Activated Charcoal & Tea Tree", "weight_g": 100, "mrp_inr": 329},
+      {"sku": "KS-GOA-100", "name": "Goat Milk & Honey", "weight_g": 100, "mrp_inr": 379},
+      {"sku": "KS-GIFT-04", "name": "Festive Gift Box (4 bars)", "weight_g": 400, "mrp_inr": 1199}
+    ],
+    "systems": {
+      "ticketing": "KTH-#### (support + ops tickets)",
+      "batch_codes": "KB-YYMM-NN",
+      "warehouse": "Bhiwandi 3PL (Shipfast Logistics)"
+    }
+  },
+  "people": {
+    "meera": {"name": "Meera Kulkarni", "role": "Founder & CEO", "emoji": ":woman_office_worker:"},
+    "arjun": {"name": "Arjun Deshpande", "role": "Head of Operations", "emoji": ":factory:"},
+    "rhea": {"name": "Rhea Fernandes", "role": "Formulation Chemist / QC Lead", "emoji": ":test_tube:"},
+    "kabir": {"name": "Kabir Shah", "role": "Growth & Marketing Manager", "emoji": ":chart_with_upwards_trend:"},
+    "sana": {"name": "Sana Qureshi", "role": "Customer Support Lead", "emoji": ":headphones:"},
+    "vikram": {"name": "Vikram Iyer", "role": "Supply Chain & Procurement", "emoji": ":package:"}
+  }
+}

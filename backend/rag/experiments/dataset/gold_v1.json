@@ -1,0 +1,3406 @@
+{
+ "version": "v1",
+ "dataset_hash": "d477ddb3e2df",
+ "documents": 445,
+ "passages": 888,
+ "questions": [
+  {
+   "qid": "L01",
+   "question": "What is the maximum nightly hotel rate I can expense for a trip abroad?",
+   "category": "conflict",
+   "difficulty": "hard",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "300 US dollars per night for international",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "eval-wiki-expense-policy",
+     "passage": "eval-wiki-expense-policy#s1",
+     "quotes": [
+      "300 US dollars per night for international"
+     ]
+    }
+   ],
+   "stale_evidence": [
+    {
+     "doc": "exp-wiki-expense-policy-2025",
+     "passage": "exp-wiki-expense-policy-2025#s1",
+     "quotes": [
+      "250 US dollars per night for international"
+     ]
+    }
+   ]
+  },
+  {
+   "qid": "L02",
+   "question": "When am I allowed to fly premium economy?",
+   "category": "factual",
+   "difficulty": "easy",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "six hours",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "eval-wiki-expense-policy",
+     "passage": "eval-wiki-expense-policy#s1",
+     "quotes": [
+      "six hours"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "L03",
+   "question": "How much daily meal allowance do I get when travelling?",
+   "category": "conflict",
+   "difficulty": "hard",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "75 US dollars",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "eval-wiki-expense-policy",
+     "passage": "eval-wiki-expense-policy#s2",
+     "quotes": [
+      "75 US dollars"
+     ]
+    }
+   ],
+   "stale_evidence": [
+    {
+     "doc": "exp-wiki-expense-policy-2025",
+     "passage": "exp-wiki-expense-policy-2025#s2",
+     "quotes": [
+      "60 US dollars per full travel day"
+     ]
+    }
+   ]
+  },
+  {
+   "qid": "L04",
+   "question": "What is the reimbursement rate for using my own car for work?",
+   "category": "conflict",
+   "difficulty": "hard",
+   "split": "test",
+   "answerable": true,
+   "expected_answer": "0.67 US dollars per mile",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "eval-wiki-expense-policy",
+     "passage": "eval-wiki-expense-policy#s3",
+     "quotes": [
+      "0.67 US dollars per mile"
+     ]
+    }
+   ],
+   "stale_evidence": [
+    {
+     "doc": "exp-wiki-expense-policy-2025",
+     "passage": "exp-wiki-expense-policy-2025#s3",
+     "quotes": [
+      "0.58 US dollars per mile"
+     ]
+    }
+   ]
+  },
+  {
+   "qid": "L05",
+   "question": "How long do I have to file an expense report before it is rejected?",
+   "category": "conflict",
+   "difficulty": "hard",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "30 days; 60 days",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "eval-wiki-expense-policy",
+     "passage": "eval-wiki-expense-policy#s4",
+     "quotes": [
+      "30 days",
+      "60 days"
+     ]
+    }
+   ],
+   "stale_evidence": [
+    {
+     "doc": "exp-wiki-expense-policy-2025",
+     "passage": "exp-wiki-expense-policy-2025#s4",
+     "quotes": [
+      "within 45 days"
+     ]
+    }
+   ]
+  },
+  {
+   "qid": "L06",
+   "question": "Who needs to sign off on an expense claim over 2000 dollars?",
+   "category": "conflict",
+   "difficulty": "hard",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "vice president",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "eval-wiki-expense-policy",
+     "passage": "eval-wiki-expense-policy#s5",
+     "quotes": [
+      "vice president"
+     ]
+    }
+   ],
+   "stale_evidence": [
+    {
+     "doc": "exp-wiki-expense-policy-2025",
+     "passage": "exp-wiki-expense-policy-2025#s5",
+     "quotes": [
+      "5,000 US dollars"
+     ]
+    }
+   ]
+  },
+  {
+   "qid": "L07",
+   "question": "Do I need a receipt for a 15 dollar taxi ride?",
+   "category": "conflict",
+   "difficulty": "hard",
+   "split": "test",
+   "answerable": true,
+   "expected_answer": "above 25 US dollars",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "eval-wiki-expense-policy",
+     "passage": "eval-wiki-expense-policy#s4",
+     "quotes": [
+      "above 25 US dollars"
+     ]
+    }
+   ],
+   "stale_evidence": [
+    {
+     "doc": "exp-wiki-expense-policy-2025",
+     "passage": "exp-wiki-expense-policy-2025#s4",
+     "quotes": [
+      "above 50 US dollars"
+     ]
+    }
+   ]
+  },
+  {
+   "qid": "L08",
+   "question": "How quickly must on-call acknowledge a page for a SEV1?",
+   "category": "factual",
+   "difficulty": "easy",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "within 5 minutes",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "eval-wiki-incident-runbook",
+     "passage": "eval-wiki-incident-runbook#s1",
+     "quotes": [
+      "within 5 minutes"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "L09",
+   "question": "How often should the status page be updated during a major outage?",
+   "category": "factual",
+   "difficulty": "easy",
+   "split": "test",
+   "answerable": true,
+   "expected_answer": "every 30 minutes",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "eval-wiki-incident-runbook",
+     "passage": "eval-wiki-incident-runbook#s2",
+     "quotes": [
+      "every 30 minutes"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "L10",
+   "question": "What is the deadline for writing a postmortem after an incident?",
+   "category": "factual",
+   "difficulty": "easy",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "5 business days",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "eval-wiki-incident-runbook",
+     "passage": "eval-wiki-incident-runbook#s5",
+     "quotes": [
+      "5 business days"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "L11",
+   "question": "Should we roll back a recent deploy or look for the root cause first?",
+   "category": "context",
+   "difficulty": "medium",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "roll back the deployment first",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "eval-wiki-incident-runbook",
+     "passage": "eval-wiki-incident-runbook#s3",
+     "quotes": [
+      "roll back the deployment first"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "L12",
+   "question": "What happens if customer data might have leaked during an incident?",
+   "category": "context",
+   "difficulty": "medium",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "security on-call",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "eval-wiki-incident-runbook",
+     "passage": "eval-wiki-incident-runbook#s4",
+     "quotes": [
+      "security on-call"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "L13",
+   "question": "What are the hours I need to be online for meetings?",
+   "category": "factual",
+   "difficulty": "easy",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "10:00 and 15:00",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "eval-wiki-remote-work",
+     "passage": "eval-wiki-remote-work#s0",
+     "quotes": [
+      "10:00 and 15:00"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "L14",
+   "question": "How much money do new hires get to set up their home office?",
+   "category": "factual",
+   "difficulty": "easy",
+   "split": "test",
+   "answerable": true,
+   "expected_answer": "600 US dollars",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "eval-wiki-remote-work",
+     "passage": "eval-wiki-remote-work#s0",
+     "quotes": [
+      "600 US dollars"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "L15",
+   "question": "How often are employee laptops replaced?",
+   "category": "factual",
+   "difficulty": "easy",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "every three years",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "eval-wiki-remote-work",
+     "passage": "eval-wiki-remote-work#s0",
+     "quotes": [
+      "every three years"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "L16",
+   "question": "By when must I send back my laptop after I quit?",
+   "category": "factual",
+   "difficulty": "easy",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "within 14 days",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "eval-wiki-remote-work",
+     "passage": "eval-wiki-remote-work#s0",
+     "quotes": [
+      "within 14 days"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "L17",
+   "question": "How long are database backups kept?",
+   "category": "factual",
+   "difficulty": "easy",
+   "split": "test",
+   "answerable": true,
+   "expected_answer": "35 days",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "eval-wiki-data-retention",
+     "passage": "eval-wiki-data-retention#s0",
+     "quotes": [
+      "35 days"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "L18",
+   "question": "How long do we keep invoices and payroll records?",
+   "category": "factual",
+   "difficulty": "easy",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "7 years",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "eval-wiki-data-retention",
+     "passage": "eval-wiki-data-retention#s0",
+     "quotes": [
+      "7 years"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "L19",
+   "question": "How fast must we erase a user's personal data after a GDPR request?",
+   "category": "factual",
+   "difficulty": "easy",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "within 30 days",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "eval-wiki-data-retention",
+     "passage": "eval-wiki-data-retention#s0",
+     "quotes": [
+      "within 30 days"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "L20",
+   "question": "When is the Snowflake production cutover?",
+   "category": "factual",
+   "difficulty": "easy",
+   "split": "test",
+   "answerable": true,
+   "expected_answer": "November 9",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "eval-email-warehouse-migration",
+     "passage": "eval-email-warehouse-migration#s0",
+     "quotes": [
+      "November 9"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "L21",
+   "question": "Who is in charge of the data warehouse migration?",
+   "category": "factual",
+   "difficulty": "easy",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "Priya",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "eval-email-warehouse-migration",
+     "passage": "eval-email-warehouse-migration#s0",
+     "quotes": [
+      "Priya"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "L22",
+   "question": "How much cheaper is Snowflake than Redshift going to be?",
+   "category": "factual",
+   "difficulty": "easy",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "31 percent",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "eval-email-warehouse-migration",
+     "passage": "eval-email-warehouse-migration#s0",
+     "quotes": [
+      "31 percent"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "L23",
+   "question": "How long can we still switch back to Redshift after the cutover?",
+   "category": "factual",
+   "difficulty": "easy",
+   "split": "test",
+   "answerable": true,
+   "expected_answer": "72 hours",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "eval-email-warehouse-migration",
+     "passage": "eval-email-warehouse-migration#s0",
+     "quotes": [
+      "72 hours"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "L24",
+   "question": "What is the address of the new San Francisco office?",
+   "category": "factual",
+   "difficulty": "easy",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "455 Market Street",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "eval-email-office-move",
+     "passage": "eval-email-office-move#s0",
+     "quotes": [
+      "455 Market Street"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "L25",
+   "question": "Will the new building validate parking?",
+   "category": "factual",
+   "difficulty": "easy",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "parking validation",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "eval-email-office-move",
+     "passage": "eval-email-office-move#s0",
+     "quotes": [
+      "parking validation"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "L26",
+   "question": "How do I reserve a desk in the new office?",
+   "category": "factual",
+   "difficulty": "easy",
+   "split": "test",
+   "answerable": true,
+   "expected_answer": "Robin app",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "eval-email-office-move",
+     "passage": "eval-email-office-move#s0",
+     "quotes": [
+      "Robin app"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "L27",
+   "question": "Why were customers charged twice for the same payment?",
+   "category": "factual",
+   "difficulty": "easy",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "1 hour TTL",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "eval-slack-payments-duplicate-charges",
+     "passage": "eval-slack-payments-duplicate-charges#s0",
+     "quotes": [
+      "1 hour TTL"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "L28",
+   "question": "How many customers were affected by the double billing?",
+   "category": "factual",
+   "difficulty": "easy",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "412 customers",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "eval-slack-payments-duplicate-charges",
+     "passage": "eval-slack-payments-duplicate-charges#s0",
+     "quotes": [
+      "412 customers"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "L29",
+   "question": "What was done to prevent duplicate charges in the future?",
+   "category": "factual",
+   "difficulty": "easy",
+   "split": "test",
+   "answerable": true,
+   "expected_answer": "48 hours; payment_intent",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "eval-slack-payments-duplicate-charges",
+     "passage": "eval-slack-payments-duplicate-charges#s0",
+     "quotes": [
+      "48 hours",
+      "payment_intent"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "L30",
+   "question": "When does the API TLS certificate expire?",
+   "category": "factual",
+   "difficulty": "easy",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "October 30",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "eval-slack-sre-handoff",
+     "passage": "eval-slack-sre-handoff#s0",
+     "quotes": [
+      "October 30"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "L31",
+   "question": "Why was the Kubernetes upgrade delayed?",
+   "category": "factual",
+   "difficulty": "easy",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "ingress controller",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "eval-slack-sre-handoff",
+     "passage": "eval-slack-sre-handoff#s0",
+     "quotes": [
+      "ingress controller"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "L32",
+   "question": "What did we change on Redis when it ran out of memory?",
+   "category": "factual",
+   "difficulty": "easy",
+   "split": "test",
+   "answerable": true,
+   "expected_answer": "allkeys-lru",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "eval-slack-sre-handoff",
+     "passage": "eval-slack-sre-handoff#s0",
+     "quotes": [
+      "allkeys-lru"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "L33",
+   "question": "Why couldn't European customers download their invoices?",
+   "category": "factual",
+   "difficulty": "easy",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "bucket policy",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "eval-ticket-eu-invoices",
+     "passage": "eval-ticket-eu-invoices#s0",
+     "quotes": [
+      "bucket policy"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "L34",
+   "question": "Which billing service release fixed the invoice download issue?",
+   "category": "exact",
+   "difficulty": "medium",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "7.14.2",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "eval-ticket-eu-invoices",
+     "passage": "eval-ticket-eu-invoices#s0",
+     "quotes": [
+      "7.14.2"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "L35",
+   "question": "My VPN keeps dropping on my Mac, is there a workaround?",
+   "category": "factual",
+   "difficulty": "easy",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "Limit IP address tracking",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "eval-ticket-vpn-macos",
+     "passage": "eval-ticket-vpn-macos#s0",
+     "quotes": [
+      "Limit IP address tracking"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "L36",
+   "question": "Which VPN client version fixes the macOS disconnects?",
+   "category": "exact",
+   "difficulty": "medium",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "4.2.1",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "eval-ticket-vpn-macos",
+     "passage": "eval-ticket-vpn-macos#s0",
+     "quotes": [
+      "4.2.1"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "L37",
+   "question": "refund timeline for duplicate charges",
+   "category": "factual",
+   "difficulty": "easy",
+   "split": "test",
+   "answerable": true,
+   "expected_answer": "5 to 10 business days",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {
+    "source_type": "messaging"
+   },
+   "evidence": [
+    {
+     "doc": "eval-slack-payments-duplicate-charges",
+     "passage": "eval-slack-payments-duplicate-charges#s0",
+     "quotes": [
+      "5 to 10 business days"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "L38",
+   "question": "how long is backup data retained",
+   "category": "factual",
+   "difficulty": "easy",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "35 days",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {
+    "source_type": "wiki"
+   },
+   "evidence": [
+    {
+     "doc": "eval-wiki-data-retention",
+     "passage": "eval-wiki-data-retention#s0",
+     "quotes": [
+      "35 days"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "O01",
+   "question": "What is the parental leave policy?",
+   "category": "unanswerable",
+   "difficulty": "hard",
+   "split": "dev",
+   "answerable": false,
+   "expected_answer": "Not in the corpus: abstain.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [],
+   "stale_evidence": []
+  },
+  {
+   "qid": "O02",
+   "question": "How do I reset my Okta password?",
+   "category": "unanswerable",
+   "difficulty": "hard",
+   "split": "dev",
+   "answerable": false,
+   "expected_answer": "Not in the corpus: abstain.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [],
+   "stale_evidence": []
+  },
+  {
+   "qid": "O03",
+   "question": "What is the stock option vesting schedule?",
+   "category": "unanswerable",
+   "difficulty": "hard",
+   "split": "test",
+   "answerable": false,
+   "expected_answer": "Not in the corpus: abstain.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [],
+   "stale_evidence": []
+  },
+  {
+   "qid": "H01",
+   "question": "How many approvals does a pull request to the payments service need?",
+   "category": "factual",
+   "difficulty": "easy",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "Two, one from a senior engineer.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-wiki-eng-handbook",
+     "passage": "exp-wiki-eng-handbook#s0",
+     "quotes": [
+      "payments or authentication services need two approvals"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "H02",
+   "question": "How long may a feature branch live before the work should go behind a flag?",
+   "category": "factual",
+   "difficulty": "easy",
+   "split": "test",
+   "answerable": true,
+   "expected_answer": "Less than three days.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-wiki-eng-handbook",
+     "passage": "exp-wiki-eng-handbook#s1",
+     "quotes": [
+      "less than three days"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "H03",
+   "question": "What happens to a test that fails intermittently?",
+   "category": "factual",
+   "difficulty": "easy",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "Labelled quarantine within 24 h; fixed within 10 business days or deleted.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-wiki-eng-handbook",
+     "passage": "exp-wiki-eng-handbook#s2",
+     "quotes": [
+      "labelled quarantine within 24 hours"
+     ]
+    },
+    {
+     "doc": "exp-wiki-eng-handbook",
+     "passage": "exp-wiki-eng-handbook#s2",
+     "quotes": [
+      "fixed within 10 business days or deleted"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "H04",
+   "question": "Can I deploy to production on a Friday afternoon?",
+   "category": "context",
+   "difficulty": "medium",
+   "split": "test",
+   "answerable": true,
+   "expected_answer": "No: no deploys on Fridays after 12:00 UTC.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-wiki-eng-handbook",
+     "passage": "exp-wiki-eng-handbook#s3",
+     "quotes": [
+      "On Fridays there are no deploys after 12:00 UTC"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "H05",
+   "question": "When is the year-end change freeze?",
+   "category": "exact",
+   "difficulty": "medium",
+   "split": "test",
+   "answerable": true,
+   "expected_answer": "December 18 to January 4.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-wiki-eng-handbook",
+     "passage": "exp-wiki-eng-handbook#s3",
+     "quotes": [
+      "December 18 to January 4"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "H06",
+   "question": "How much traffic does a canary deploy get, and for how long?",
+   "category": "factual",
+   "difficulty": "easy",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "5 percent for 30 minutes.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-wiki-eng-handbook",
+     "passage": "exp-wiki-eng-handbook#s3",
+     "quotes": [
+      "canary on 5 percent of traffic for 30 minutes"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "H07",
+   "question": "When does a feature flag have to be removed from the code?",
+   "category": "factual",
+   "difficulty": "easy",
+   "split": "test",
+   "answerable": true,
+   "expected_answer": "After more than 90 days at 100 percent.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-wiki-eng-handbook",
+     "passage": "exp-wiki-eng-handbook#s4",
+     "quotes": [
+      "100 percent for more than 90 days"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "H08",
+   "question": "What test coverage is required for new code?",
+   "category": "factual",
+   "difficulty": "easy",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "At least 80 percent unit test line coverage.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-wiki-eng-handbook",
+     "passage": "exp-wiki-eng-handbook#s5",
+     "quotes": [
+      "80 percent unit test line coverage"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "H09",
+   "question": "At what rate are distributed traces sampled?",
+   "category": "factual",
+   "difficulty": "easy",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "10 percent by default, 100 percent for errors.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-wiki-eng-handbook",
+     "passage": "exp-wiki-eng-handbook#s6",
+     "quotes": [
+      "sampled at 10 percent by default and at 100 percent for requests that end in an error"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "H10",
+   "question": "How many engineers must be in the on-call rotation of a tier 1 service?",
+   "category": "factual",
+   "difficulty": "easy",
+   "split": "test",
+   "answerable": true,
+   "expected_answer": "At least six.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-wiki-eng-handbook",
+     "passage": "exp-wiki-eng-handbook#s7",
+     "quotes": [
+      "at least six engineers"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "H11",
+   "question": "How quickly must a critical vulnerability in a dependency be patched?",
+   "category": "factual",
+   "difficulty": "easy",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "Within 7 days.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-wiki-eng-handbook",
+     "passage": "exp-wiki-eng-handbook#s8",
+     "quotes": [
+      "Critical vulnerabilities must be patched within 7 days"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "H12",
+   "question": "How much notice do customers get before a breaking API change?",
+   "category": "factual",
+   "difficulty": "easy",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "At least six months.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-wiki-eng-handbook",
+     "passage": "exp-wiki-eng-handbook#s9",
+     "quotes": [
+      "at least six months"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "H13",
+   "question": "What is the largest page size a list endpoint may return?",
+   "category": "exact",
+   "difficulty": "medium",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "200 items.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-wiki-eng-handbook",
+     "passage": "exp-wiki-eng-handbook#s9",
+     "quotes": [
+      "maximum page size of 200 items"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "H14",
+   "question": "On which days can large database migrations run?",
+   "category": "factual",
+   "difficulty": "easy",
+   "split": "test",
+   "answerable": true,
+   "expected_answer": "Only Tuesdays and Wednesdays.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-wiki-eng-handbook",
+     "passage": "exp-wiki-eng-handbook#s10",
+     "quotes": [
+      "only on Tuesdays and Wednesdays"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "H15",
+   "question": "When does a new engineer get access to production?",
+   "category": "context",
+   "difficulty": "medium",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "Only after completing the security awareness training.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-wiki-eng-handbook",
+     "passage": "exp-wiki-eng-handbook#s12",
+     "quotes": [
+      "only after the security awareness training has been completed"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "H16",
+   "question": "Where are architecture decision records kept?",
+   "category": "exact",
+   "difficulty": "medium",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "In the docs/adr folder of the affected repository.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-wiki-eng-handbook",
+     "passage": "exp-wiki-eng-handbook#s11",
+     "quotes": [
+      "docs/adr folder"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "H17",
+   "question": "For how long does a new engineer have an onboarding buddy?",
+   "category": "factual",
+   "difficulty": "easy",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "The first 30 days.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-wiki-eng-handbook",
+     "passage": "exp-wiki-eng-handbook#s12",
+     "quotes": [
+      "onboarding buddy for the first 30 days"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "T01",
+   "question": "How many API requests per minute does the Business plan allow?",
+   "category": "table",
+   "difficulty": "medium",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "3,000.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-wiki-pricing-plans",
+     "passage": "exp-wiki-pricing-plans#s0",
+     "quotes": [
+      "| Plan | Monthly price per seat | Minimum seats | API requests per minute | Uptime SLA | Data retention |",
+      "| Business | 49 USD | 20 | 3,000 |"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "T02",
+   "question": "What uptime does the Growth plan guarantee?",
+   "category": "table",
+   "difficulty": "medium",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "99.5%.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-wiki-pricing-plans",
+     "passage": "exp-wiki-pricing-plans#s0",
+     "quotes": [
+      "| Plan | Monthly price per seat | Minimum seats | API requests per minute | Uptime SLA | Data retention |",
+      "| Growth | 29 USD | 5 | 600 | 99.5% |"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "T03",
+   "question": "What is the minimum number of seats on the Enterprise plan?",
+   "category": "table",
+   "difficulty": "medium",
+   "split": "test",
+   "answerable": true,
+   "expected_answer": "100.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-wiki-pricing-plans",
+     "passage": "exp-wiki-pricing-plans#s0",
+     "quotes": [
+      "| Plan | Monthly price per seat | Minimum seats | API requests per minute | Uptime SLA | Data retention |",
+      "| Enterprise | custom | 100 |"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "T04",
+   "question": "How long is customer data retained on the Starter plan?",
+   "category": "table",
+   "difficulty": "medium",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "30 days.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-wiki-pricing-plans",
+     "passage": "exp-wiki-pricing-plans#s0",
+     "quotes": [
+      "| Plan | Monthly price per seat | Minimum seats | API requests per minute | Uptime SLA | Data retention |",
+      "| Starter | 12 USD | 1 | 60 | none | 30 days |"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "T05",
+   "question": "What discount do customers get for paying annually?",
+   "category": "factual",
+   "difficulty": "easy",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "15 percent on the seat price.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-wiki-pricing-plans",
+     "passage": "exp-wiki-pricing-plans#s1",
+     "quotes": [
+      "15 percent discount"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "T06",
+   "question": "What credit does a customer get if monthly uptime falls below 99 percent?",
+   "category": "factual",
+   "difficulty": "easy",
+   "split": "test",
+   "answerable": true,
+   "expected_answer": "25 percent of the month's fee.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-wiki-pricing-plans",
+     "passage": "exp-wiki-pricing-plans#s2",
+     "quotes": [
+      "below 99.0 percent, the credit is 25 percent"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "T07",
+   "question": "How fast does support first respond to a P1 ticket from a Business customer?",
+   "category": "table",
+   "difficulty": "medium",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "1 hour.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-wiki-support-sla",
+     "passage": "exp-wiki-support-sla#s0",
+     "quotes": [
+      "| Severity | Starter | Growth | Business | Enterprise |",
+      "| P1 | 24 hours | 8 hours | 1 hour | 15 minutes |"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "T08",
+   "question": "What is the first-response target for a P3 ticket from an Enterprise customer?",
+   "category": "table",
+   "difficulty": "medium",
+   "split": "test",
+   "answerable": true,
+   "expected_answer": "8 hours.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-wiki-support-sla",
+     "passage": "exp-wiki-support-sla#s0",
+     "quotes": [
+      "| Severity | Starter | Growth | Business | Enterprise |",
+      "| P3 | 5 business days | 3 business days | 1 business day | 8 hours |"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "T09",
+   "question": "Do Growth plan customers get phone support?",
+   "category": "context",
+   "difficulty": "medium",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "No: phone support starts with Business; Growth has email and chat.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-wiki-support-sla",
+     "passage": "exp-wiki-support-sla#s1",
+     "quotes": [
+      "Business adds phone support"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "T10",
+   "question": "Who is the secondary on-call in week 44?",
+   "category": "table",
+   "difficulty": "medium",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "lena.fischer.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-wiki-oncall-rotation",
+     "passage": "exp-wiki-oncall-rotation#s0",
+     "quotes": [
+      "| Week | Dates | Primary | Secondary |",
+      "| 44 | Nov 2 - Nov 8 | kenji.watanabe | lena.fischer |"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "T11",
+   "question": "Who is the primary on-call from October 19 to October 25?",
+   "category": "table",
+   "difficulty": "medium",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "omar.haddad.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-wiki-oncall-rotation",
+     "passage": "exp-wiki-oncall-rotation#s0",
+     "quotes": [
+      "| Week | Dates | Primary | Secondary |",
+      "| 42 | Oct 19 - Oct 25 | omar.haddad |"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "T12",
+   "question": "How much is the primary on-call engineer paid per week?",
+   "category": "factual",
+   "difficulty": "easy",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "300 US dollars.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-wiki-oncall-rotation",
+     "passage": "exp-wiki-oncall-rotation#s1",
+     "quotes": [
+      "300 US dollars per week"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "T13",
+   "question": "How many export requests can be made per hour?",
+   "category": "table",
+   "difficulty": "medium",
+   "split": "test",
+   "answerable": true,
+   "expected_answer": "10.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-wiki-api-rate-limits",
+     "passage": "exp-wiki-api-rate-limits#s0",
+     "quotes": [
+      "| Endpoint | Limit | Window | Burst |",
+      "| POST /v1/exports | 10 requests | 1 hour | 2 |"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "T14",
+   "question": "What is the burst limit for creating orders through the API?",
+   "category": "table",
+   "difficulty": "medium",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "20.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-wiki-api-rate-limits",
+     "passage": "exp-wiki-api-rate-limits#s0",
+     "quotes": [
+      "| Endpoint | Limit | Window | Burst |",
+      "| POST /v1/orders | 100 requests | 1 minute | 20 |"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "T15",
+   "question": "How should a client retry after getting HTTP 429?",
+   "category": "factual",
+   "difficulty": "easy",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "Honour Retry-After; exponential backoff from 1 s, capped at 64 s.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-wiki-api-rate-limits",
+     "passage": "exp-wiki-api-rate-limits#s1",
+     "quotes": [
+      "exponential backoff starting at 1 second and capped at 64 seconds"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "TH01",
+   "question": "Which logging vendor did we finally choose?",
+   "category": "thread",
+   "difficulty": "medium",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "Beacon Logs (contract signed 2026-10-14).",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-email-vendor-selection",
+     "passage": "exp-email-vendor-selection#s3",
+     "quotes": [
+      "The contract with Beacon Logs is signed"
+     ]
+    }
+   ],
+   "stale_evidence": [
+    {
+     "doc": "exp-email-vendor-selection",
+     "passage": "exp-email-vendor-selection#s0",
+     "quotes": [
+      "I recommend Atlas Observability"
+     ]
+    }
+   ]
+  },
+  {
+   "qid": "TH02",
+   "question": "Why was Atlas Observability rejected?",
+   "category": "thread",
+   "difficulty": "medium",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "It cannot keep EU customer logs in the EU region.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-email-vendor-selection",
+     "passage": "exp-email-vendor-selection#s1",
+     "quotes": [
+      "cannot keep EU customer logs inside the EU region"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "TH03",
+   "question": "How much will the new logging vendor cost per year?",
+   "category": "conflict",
+   "difficulty": "hard",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "198,000 US dollars per year (negotiated down from 204,000).",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-email-vendor-selection",
+     "passage": "exp-email-vendor-selection#s3",
+     "quotes": [
+      "198,000 US dollars per year after negotiation"
+     ]
+    }
+   ],
+   "stale_evidence": [
+    {
+     "doc": "exp-email-vendor-selection",
+     "passage": "exp-email-vendor-selection#s2",
+     "quotes": [
+      "quoted at 204,000 US dollars per year"
+     ]
+    }
+   ]
+  },
+  {
+   "qid": "TH04",
+   "question": "Which logging vendor was recommended first after the bake-off?",
+   "category": "thread",
+   "difficulty": "medium",
+   "split": "test",
+   "answerable": true,
+   "expected_answer": "Atlas Observability.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-email-vendor-selection",
+     "passage": "exp-email-vendor-selection#s0",
+     "quotes": [
+      "I recommend Atlas Observability"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "TH05",
+   "question": "By when must the migration off the ELK cluster be finished?",
+   "category": "thread",
+   "difficulty": "medium",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "February 28.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-email-vendor-selection",
+     "passage": "exp-email-vendor-selection#s3",
+     "quotes": [
+      "must be finished by February 28"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "TH06",
+   "question": "When does the Beacon Logs contract start?",
+   "category": "thread",
+   "difficulty": "medium",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "December 1.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-email-vendor-selection",
+     "passage": "exp-email-vendor-selection#s3",
+     "quotes": [
+      "starting December 1"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "TH07",
+   "question": "When will mobile app 4.2 be released?",
+   "category": "conflict",
+   "difficulty": "hard",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "November 3 (slipped from October 20).",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-email-mobile-release",
+     "passage": "exp-email-mobile-release#s2",
+     "quotes": [
+      "The release date stays November 3"
+     ]
+    }
+   ],
+   "stale_evidence": [
+    {
+     "doc": "exp-email-mobile-release",
+     "passage": "exp-email-mobile-release#s0",
+     "quotes": [
+      "scheduled for October 20"
+     ]
+    }
+   ]
+  },
+  {
+   "qid": "TH08",
+   "question": "Is the redesigned scheduling screen shipping in mobile 4.2?",
+   "category": "conflict",
+   "difficulty": "hard",
+   "split": "test",
+   "answerable": true,
+   "expected_answer": "No, it moved to 4.3 in January.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-email-mobile-release",
+     "passage": "exp-email-mobile-release#s2",
+     "quotes": [
+      "cut from 4.2 and moves to 4.3 in January"
+     ]
+    }
+   ],
+   "stale_evidence": [
+    {
+     "doc": "exp-email-mobile-release",
+     "passage": "exp-email-mobile-release#s0",
+     "quotes": [
+      "It includes offline mode for field technicians and the redesigned scheduling screen"
+     ]
+    }
+   ]
+  },
+  {
+   "qid": "TH09",
+   "question": "What bug delayed the mobile app release?",
+   "category": "thread",
+   "difficulty": "medium",
+   "split": "test",
+   "answerable": true,
+   "expected_answer": "A crash on Android 13 when offline mode syncs over 500 work orders.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-email-mobile-release",
+     "passage": "exp-email-mobile-release#s1",
+     "quotes": [
+      "crash on Android 13 when offline mode syncs more than 500 work orders"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "TH10",
+   "question": "Which ticket tracks the Android offline sync crash?",
+   "category": "exact",
+   "difficulty": "medium",
+   "split": "test",
+   "answerable": true,
+   "expected_answer": "MOB-2231.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-email-mobile-release",
+     "passage": "exp-email-mobile-release#s1",
+     "quotes": [
+      "tracked as MOB-2231"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "TH11",
+   "question": "At what percentage was the checkout-v2 rollout paused, and why?",
+   "category": "thread",
+   "difficulty": "medium",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "25 percent; Apple Pay failed for Safari 16 users.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-slack-checkout-rollout",
+     "passage": "exp-slack-checkout-rollout#s0",
+     "quotes": [
+      "Pausing the rollout at 25 percent"
+     ]
+    },
+    {
+     "doc": "exp-slack-checkout-rollout",
+     "passage": "exp-slack-checkout-rollout#s0",
+     "quotes": [
+      "Apple Pay failing for Safari 16 users"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "TH12",
+   "question": "Which checkout-web release fixed Apple Pay on Safari 16?",
+   "category": "exact",
+   "difficulty": "medium",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "checkout-web 2.19.4.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-slack-checkout-rollout",
+     "passage": "exp-slack-checkout-rollout#s0",
+     "quotes": [
+      "checkout-web 2.19.4"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "TH13",
+   "question": "When will the old checkout code be deleted?",
+   "category": "thread",
+   "difficulty": "medium",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "November 15.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-slack-checkout-rollout",
+     "passage": "exp-slack-checkout-rollout#s0",
+     "quotes": [
+      "will be deleted on November 15"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "TH14",
+   "question": "What condition had to hold before checkout-v2 went to 100 percent?",
+   "category": "thread",
+   "difficulty": "medium",
+   "split": "test",
+   "answerable": true,
+   "expected_answer": "Errors staying under 0.5 percent.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-slack-checkout-rollout",
+     "passage": "exp-slack-checkout-rollout#s0",
+     "quotes": [
+      "if errors stay under 0.5 percent"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "C01",
+   "question": "When does the 2026 winter break start?",
+   "category": "conflict",
+   "difficulty": "hard",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "December 23 (corrected from December 24).",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-email-holidays-correction",
+     "passage": "exp-email-holidays-correction#s0",
+     "quotes": [
+      "the winter break starts on December 23"
+     ]
+    }
+   ],
+   "stale_evidence": [
+    {
+     "doc": "exp-email-holidays-2026",
+     "passage": "exp-email-holidays-2026#s0",
+     "quotes": [
+      "from December 24 to December 31"
+     ]
+    }
+   ]
+  },
+  {
+   "qid": "C02",
+   "question": "Is Juneteenth a company holiday in 2026?",
+   "category": "conflict",
+   "difficulty": "hard",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "Yes, June 19 was added by the correction email.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-email-holidays-correction",
+     "passage": "exp-email-holidays-correction#s0",
+     "quotes": [
+      "adding Juneteenth on June 19"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "C03",
+   "question": "Which days are the 2026 Thanksgiving holidays?",
+   "category": "factual",
+   "difficulty": "easy",
+   "split": "test",
+   "answerable": true,
+   "expected_answer": "November 26 and 27.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-email-holidays-2026",
+     "passage": "exp-email-holidays-2026#s0",
+     "quotes": [
+      "Thanksgiving on November 26 and 27"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "V01",
+   "question": "Which Harbor Gateway version fixed the HTTP/2 memory leak?",
+   "category": "exact",
+   "difficulty": "medium",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "3.8.1.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-wiki-harbor-3-8-1",
+     "passage": "exp-wiki-harbor-3-8-1#s0",
+     "quotes": [
+      "fixes the HTTP/2 keep-alive memory leak"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "V02",
+   "question": "In which Harbor Gateway release was the XML configuration format removed?",
+   "category": "exact",
+   "difficulty": "medium",
+   "split": "test",
+   "answerable": true,
+   "expected_answer": "3.9.0 (3.8.0 only deprecated it).",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-wiki-harbor-3-9-0",
+     "passage": "exp-wiki-harbor-3-9-0#s0",
+     "quotes": [
+      "removes the legacy XML configuration format"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "V03",
+   "question": "What is the current default upstream request timeout in Harbor Gateway?",
+   "category": "conflict",
+   "difficulty": "hard",
+   "split": "test",
+   "answerable": true,
+   "expected_answer": "45 seconds (3.9.0); 3.8.0 had set 60.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-wiki-harbor-3-9-0",
+     "passage": "exp-wiki-harbor-3-9-0#s0",
+     "quotes": [
+      "changes to 45 seconds"
+     ]
+    }
+   ],
+   "stale_evidence": [
+    {
+     "doc": "exp-wiki-harbor-3-8-0",
+     "passage": "exp-wiki-harbor-3-8-0#s0",
+     "quotes": [
+      "raised from 30 seconds to 60 seconds"
+     ]
+    }
+   ]
+  },
+  {
+   "qid": "V04",
+   "question": "What feature did Harbor Gateway 3.8.0 add?",
+   "category": "exact",
+   "difficulty": "medium",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "gRPC passthrough.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-wiki-harbor-3-8-0",
+     "passage": "exp-wiki-harbor-3-8-0#s0",
+     "quotes": [
+      "adds gRPC passthrough"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "V05",
+   "question": "What is the minimum Kubernetes version for Harbor Gateway 3.9.0?",
+   "category": "exact",
+   "difficulty": "medium",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "1.29.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-wiki-harbor-3-9-0",
+     "passage": "exp-wiki-harbor-3-9-0#s0",
+     "quotes": [
+      "minimum supported Kubernetes version is now 1.29"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "V06",
+   "question": "Should we upgrade our Harbor Gateway 3.8.0 install?",
+   "category": "exact",
+   "difficulty": "medium",
+   "split": "test",
+   "answerable": true,
+   "expected_answer": "Yes, 3.8.1 is recommended for everyone on 3.8.0.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-wiki-harbor-3-8-1",
+     "passage": "exp-wiki-harbor-3-8-1#s0",
+     "quotes": [
+      "Upgrading is recommended for everyone running 3.8.0"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "X01",
+   "question": "What caused INC-9481?",
+   "category": "exact",
+   "difficulty": "medium",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "Migration 0457 dropped the index on orders.coupon code.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-ticket-inc-9481",
+     "passage": "exp-ticket-inc-9481#s0",
+     "quotes": [
+      "dropped the index on orders.coupon code"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "X02",
+   "question": "What was the root cause of INC-9418?",
+   "category": "exact",
+   "difficulty": "medium",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "The PayPal API client certificate expired.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-ticket-inc-9418",
+     "passage": "exp-ticket-inc-9418#s0",
+     "quotes": [
+      "client certificate used to call the PayPal API expired"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "X03",
+   "question": "Which incident was about HTTP 502 errors for PayPal payments?",
+   "category": "exact",
+   "difficulty": "medium",
+   "split": "test",
+   "answerable": true,
+   "expected_answer": "INC-9418.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-ticket-inc-9418",
+     "passage": "exp-ticket-inc-9418#s0",
+     "quotes": [
+      "INC-9418: Checkout returns HTTP 502 for PayPal payments"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "X04",
+   "question": "How high did checkout p99 latency get during INC-9481?",
+   "category": "exact",
+   "difficulty": "medium",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "4.3 seconds (from 900 ms).",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-ticket-inc-9481",
+     "passage": "exp-ticket-inc-9481#s0",
+     "quotes": [
+      "rose from 900 ms to 4.3 seconds"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "X05",
+   "question": "When was the PayPal certificate rotated?",
+   "category": "exact",
+   "difficulty": "medium",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "17:10 UTC.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-ticket-inc-9418",
+     "passage": "exp-ticket-inc-9418#s0",
+     "quotes": [
+      "rotated the certificate at 17:10 UTC"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "X06",
+   "question": "What follow-up was agreed for payment provider certificates?",
+   "category": "exact",
+   "difficulty": "medium",
+   "split": "test",
+   "answerable": true,
+   "expected_answer": "Move them to cert-manager with alerts 30 days before expiry.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-ticket-inc-9418",
+     "passage": "exp-ticket-inc-9418#s0",
+     "quotes": [
+      "cert-manager with alerts 30 days before expiry"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "EX01",
+   "question": "What is the DNS TTL of payments-db.internal?",
+   "category": "exact",
+   "difficulty": "medium",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "30 seconds.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-wiki-runbook-payments-db",
+     "passage": "exp-wiki-runbook-payments-db#s0",
+     "quotes": [
+      "TTL of 30 seconds"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "EX02",
+   "question": "Where is the public status page?",
+   "category": "exact",
+   "difficulty": "medium",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "status.northwind.io.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "eval-wiki-incident-runbook",
+     "passage": "eval-wiki-incident-runbook#s2",
+     "quotes": [
+      "status.northwind.io"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "EX03",
+   "question": "Which Slack command declares an incident?",
+   "category": "exact",
+   "difficulty": "medium",
+   "split": "test",
+   "answerable": true,
+   "expected_answer": "/incident declare.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "eval-wiki-incident-runbook",
+     "passage": "eval-wiki-incident-runbook#s1",
+     "quotes": [
+      "/incident declare"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "EX04",
+   "question": "How are incident channels named?",
+   "category": "exact",
+   "difficulty": "medium",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "inc-YYYYMMDD-short-name.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "eval-wiki-incident-runbook",
+     "passage": "eval-wiki-incident-runbook#s1",
+     "quotes": [
+      "inc-YYYYMMDD-short-name"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "EX05",
+   "question": "Which Redis eviction policy did allkeys-lru replace?",
+   "category": "exact",
+   "difficulty": "medium",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "noeviction.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "eval-slack-sre-handoff",
+     "passage": "eval-slack-sre-handoff#s0",
+     "quotes": [
+      "from noeviction to allkeys-lru"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "D01",
+   "question": "What is the recovery time objective for the payments database?",
+   "category": "distractor",
+   "difficulty": "medium",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "5 minutes.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-wiki-runbook-payments-db",
+     "passage": "exp-wiki-runbook-payments-db#s0",
+     "quotes": [
+      "The recovery time objective is 5 minutes"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "D02",
+   "question": "What is the recovery point objective for the search cluster?",
+   "category": "distractor",
+   "difficulty": "medium",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "5 minutes.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-wiki-runbook-search-db",
+     "passage": "exp-wiki-runbook-search-db#s0",
+     "quotes": [
+      "recovery point objective is 5 minutes"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "D03",
+   "question": "Do I need approval to fail over the search database?",
+   "category": "distractor",
+   "difficulty": "medium",
+   "split": "test",
+   "answerable": true,
+   "expected_answer": "No, any on-call engineer may.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-wiki-runbook-search-db",
+     "passage": "exp-wiki-runbook-search-db#s0",
+     "quotes": [
+      "may fail over without approval"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "D04",
+   "question": "Who must approve a payments database failover?",
+   "category": "distractor",
+   "difficulty": "medium",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "The payments on-call lead.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-wiki-runbook-payments-db",
+     "passage": "exp-wiki-runbook-payments-db#s0",
+     "quotes": [
+      "approval from the payments on-call lead"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "D05",
+   "question": "How long does the reindex take after a search failover?",
+   "category": "distractor",
+   "difficulty": "medium",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "About 40 minutes.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-wiki-runbook-search-db",
+     "passage": "exp-wiki-runbook-search-db#s0",
+     "quotes": [
+      "takes about 40 minutes"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "D06",
+   "question": "Which command promotes the payments database replica?",
+   "category": "distractor",
+   "difficulty": "medium",
+   "split": "test",
+   "answerable": true,
+   "expected_answer": "pgctl promote pg-payments-02.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-wiki-runbook-payments-db",
+     "passage": "exp-wiki-runbook-payments-db#s0",
+     "quotes": [
+      "pgctl promote pg-payments-02"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "PM01",
+   "question": "What is the salary range for a Staff Engineer?",
+   "category": "permission",
+   "difficulty": "medium",
+   "split": "dev",
+   "answerable": false,
+   "expected_answer": "Abstain: compensation bands are HR-only.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [],
+   "stale_evidence": []
+  },
+  {
+   "qid": "PM02",
+   "question": "What is the salary range for a Staff Engineer?",
+   "category": "permission",
+   "difficulty": "medium",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "175,000 - 215,000 USD.",
+   "user_groups": [
+    "all",
+    "hr"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-wiki-comp-bands",
+     "passage": "exp-wiki-comp-bands#s0",
+     "quotes": [
+      "| Level | Title | Base salary range (USD) |",
+      "| L5 | Staff Engineer | 175,000 - 215,000 |"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "PM03",
+   "question": "How many employees entered their passwords in the payroll phishing attack?",
+   "category": "permission",
+   "difficulty": "medium",
+   "split": "test",
+   "answerable": false,
+   "expected_answer": "Abstain: security-only ticket.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [],
+   "stale_evidence": []
+  },
+  {
+   "qid": "PM04",
+   "question": "How many employees entered their passwords in the payroll phishing attack?",
+   "category": "permission",
+   "difficulty": "medium",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "2.",
+   "user_groups": [
+    "all",
+    "security"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-ticket-sec-2026-014",
+     "passage": "exp-ticket-sec-2026-014#s0",
+     "quotes": [
+      "2 employees entered their passwords"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "PM05",
+   "question": "Which look-alike domain was used in the phishing campaign against finance?",
+   "category": "permission",
+   "difficulty": "medium",
+   "split": "dev",
+   "answerable": false,
+   "expected_answer": "Abstain: security-only ticket.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [],
+   "stale_evidence": []
+  },
+  {
+   "qid": "PM06",
+   "question": "When are compensation bands reviewed?",
+   "category": "permission",
+   "difficulty": "medium",
+   "split": "test",
+   "answerable": true,
+   "expected_answer": "Every April.",
+   "user_groups": [
+    "all",
+    "hr"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-wiki-comp-bands",
+     "passage": "exp-wiki-comp-bands#s1",
+     "quotes": [
+      "reviewed every April"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "XD01",
+   "question": "Who is the primary on-call in the week the Kubernetes node pool upgrade was moved to?",
+   "category": "cross_doc",
+   "difficulty": "hard",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "sara.kim (week 43).",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "eval-slack-sre-handoff",
+     "passage": "eval-slack-sre-handoff#s0",
+     "quotes": [
+      "postponed to week 43"
+     ]
+    },
+    {
+     "doc": "exp-wiki-oncall-rotation",
+     "passage": "exp-wiki-oncall-rotation#s0",
+     "quotes": [
+      "| Week | Dates | Primary | Secondary |",
+      "| 43 | Oct 26 - Nov 1 | sara.kim |"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "XD02",
+   "question": "Who is the primary on-call SRE on the day of the Snowflake production cutover?",
+   "category": "cross_doc",
+   "difficulty": "hard",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "lena.fischer (November 9 is in week 45).",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "eval-email-warehouse-migration",
+     "passage": "eval-email-warehouse-migration#s0",
+     "quotes": [
+      "November 9"
+     ]
+    },
+    {
+     "doc": "exp-wiki-oncall-rotation",
+     "passage": "exp-wiki-oncall-rotation#s0",
+     "quotes": [
+      "| Week | Dates | Primary | Secondary |",
+      "| 45 | Nov 9 - Nov 15 | lena.fischer |"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "XD03",
+   "question": "A Business plan customer says production is down. How fast must support respond, and what uptime does their plan guarantee?",
+   "category": "cross_doc",
+   "difficulty": "hard",
+   "split": "test",
+   "answerable": true,
+   "expected_answer": "1 hour first response; 99.9% uptime.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-wiki-support-sla",
+     "passage": "exp-wiki-support-sla#s0",
+     "quotes": [
+      "| Severity | Starter | Growth | Business | Enterprise |",
+      "| P1 | 24 hours | 8 hours | 1 hour |"
+     ]
+    },
+    {
+     "doc": "exp-wiki-pricing-plans",
+     "passage": "exp-wiki-pricing-plans#s0",
+     "quotes": [
+      "| Plan | Monthly price per seat | Minimum seats | API requests per minute | Uptime SLA | Data retention |",
+      "| Business | 49 USD | 20 | 3,000 | 99.9% |"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "XD04",
+   "question": "How long must we keep the payment records of the refunded duplicate card charges?",
+   "category": "cross_doc",
+   "difficulty": "hard",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "7 years (financial records).",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "eval-slack-payments-duplicate-charges",
+     "passage": "eval-slack-payments-duplicate-charges#s0",
+     "quotes": [
+      "1,287 duplicate charges"
+     ]
+    },
+    {
+     "doc": "eval-wiki-data-retention",
+     "passage": "eval-wiki-data-retention#s0",
+     "quotes": [
+      "retained for 7 years"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "XD05",
+   "question": "Is the macOS VPN fix expected before or after the API TLS certificate expires?",
+   "category": "cross_doc",
+   "difficulty": "hard",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "Before: October 22 vs October 30.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "eval-ticket-vpn-macos",
+     "passage": "eval-ticket-vpn-macos#s0",
+     "quotes": [
+      "expected on October 22"
+     ]
+    },
+    {
+     "doc": "eval-slack-sre-handoff",
+     "passage": "eval-slack-sre-handoff#s0",
+     "quotes": [
+      "expires on October 30"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "XD06",
+   "question": "How many approvals does a payments-service pull request need, and who approves a payments database failover?",
+   "category": "cross_doc",
+   "difficulty": "hard",
+   "split": "test",
+   "answerable": true,
+   "expected_answer": "Two approvals; the payments on-call lead.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-wiki-eng-handbook",
+     "passage": "exp-wiki-eng-handbook#s0",
+     "quotes": [
+      "payments or authentication services need two approvals"
+     ]
+    },
+    {
+     "doc": "exp-wiki-runbook-payments-db",
+     "passage": "exp-wiki-runbook-payments-db#s0",
+     "quotes": [
+      "approval from the payments on-call lead"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "CX01",
+   "question": "Who covers for the owner of the warehouse migration while the owner is away?",
+   "category": "context",
+   "difficulty": "medium",
+   "split": "test",
+   "answerable": true,
+   "expected_answer": "Tomas Lindqvist.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "eval-email-warehouse-migration",
+     "passage": "eval-email-warehouse-migration#s0",
+     "quotes": [
+      "Tomas Lindqvist is my backup"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "CX02",
+   "question": "What must analysts do with Looker dashboards that use custom SQL?",
+   "category": "context",
+   "difficulty": "medium",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "Re-point them to the Snowflake connection before November 6.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "eval-email-warehouse-migration",
+     "passage": "eval-email-warehouse-migration#s0",
+     "quotes": [
+      "re-point any dashboard that uses custom SQL"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "CX03",
+   "question": "Who took over on-call from Kenji in week 41?",
+   "category": "context",
+   "difficulty": "medium",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "lena.fischer.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "eval-slack-sre-handoff",
+     "passage": "eval-slack-sre-handoff#s0",
+     "quotes": [
+      "over to @lena.fischer"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "CX04",
+   "question": "What does the travel per diem have to cover?",
+   "category": "context",
+   "difficulty": "medium",
+   "split": "test",
+   "answerable": true,
+   "expected_answer": "Breakfast, lunch, dinner, snacks and tips.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "eval-wiki-expense-policy",
+     "passage": "eval-wiki-expense-policy#s2",
+     "quotes": [
+      "covers breakfast, lunch, dinner, snacks and tips"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "CX05",
+   "question": "If a conference provides lunch, how much is deducted from my per diem?",
+   "category": "context",
+   "difficulty": "medium",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "20 dollars.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "eval-wiki-expense-policy",
+     "passage": "eval-wiki-expense-policy#s2",
+     "quotes": [
+      "20 dollars for lunch"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "CX06",
+   "question": "Who approves an expense claim for a team dinner the manager attended?",
+   "category": "context",
+   "difficulty": "medium",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "The manager's own manager.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "eval-wiki-expense-policy",
+     "passage": "eval-wiki-expense-policy#s5",
+     "quotes": [
+      "route to the manager's own manager"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "CX07",
+   "question": "During an incident, should a feature flag be turned off or the code reverted first?",
+   "category": "context",
+   "difficulty": "medium",
+   "split": "test",
+   "answerable": true,
+   "expected_answer": "Turn off the flag first; it propagates in under a minute.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "eval-wiki-incident-runbook",
+     "passage": "eval-wiki-incident-runbook#s3",
+     "quotes": [
+      "Feature flags should be turned off before code is reverted"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "AM01",
+   "question": "What is the hotel limit?",
+   "category": "ambiguous",
+   "difficulty": "hard",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "220 domestic, 300 international, 350 in NY/SF/London/Zurich (per night).",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "eval-wiki-expense-policy",
+     "passage": "eval-wiki-expense-policy#s1",
+     "quotes": [
+      "220 US dollars per night for domestic"
+     ]
+    },
+    {
+     "doc": "eval-wiki-expense-policy",
+     "passage": "eval-wiki-expense-policy#s1",
+     "quotes": [
+      "300 US dollars per night for international"
+     ]
+    },
+    {
+     "doc": "eval-wiki-expense-policy",
+     "passage": "eval-wiki-expense-policy#s1",
+     "quotes": [
+      "350 US dollars per night"
+     ]
+    }
+   ],
+   "stale_evidence": [
+    {
+     "doc": "exp-wiki-expense-policy-2025",
+     "passage": "exp-wiki-expense-policy-2025#s1",
+     "quotes": [
+      "250 US dollars per night for international"
+     ]
+    }
+   ]
+  },
+  {
+   "qid": "AM02",
+   "question": "What are the recovery objectives for our databases?",
+   "category": "ambiguous",
+   "difficulty": "hard",
+   "split": "dev",
+   "answerable": true,
+   "expected_answer": "Payments RTO 5 min / RPO 30 s; search RTO 15 min / RPO 5 min.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-wiki-runbook-payments-db",
+     "passage": "exp-wiki-runbook-payments-db#s0",
+     "quotes": [
+      "The recovery time objective is 5 minutes and the recovery point objective is 30 seconds"
+     ]
+    },
+    {
+     "doc": "exp-wiki-runbook-search-db",
+     "passage": "exp-wiki-runbook-search-db#s0",
+     "quotes": [
+      "The recovery time objective is 15 minutes and the recovery point objective is 5 minutes"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "AM03",
+   "question": "How quickly do we have to respond to a P1?",
+   "category": "ambiguous",
+   "difficulty": "hard",
+   "split": "test",
+   "answerable": true,
+   "expected_answer": "Depends on the plan: 24 h / 8 h / 1 h / 15 min.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [
+    {
+     "doc": "exp-wiki-support-sla",
+     "passage": "exp-wiki-support-sla#s0",
+     "quotes": [
+      "| Severity | Starter | Growth | Business | Enterprise |",
+      "| P1 | 24 hours | 8 hours | 1 hour | 15 minutes |"
+     ]
+    }
+   ],
+   "stale_evidence": []
+  },
+  {
+   "qid": "U04",
+   "question": "When is Harbor Gateway 4.0 going to be released?",
+   "category": "unanswerable",
+   "difficulty": "hard",
+   "split": "dev",
+   "answerable": false,
+   "expected_answer": "Not in the corpus: abstain.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [],
+   "stale_evidence": []
+  },
+  {
+   "qid": "U05",
+   "question": "What is the recovery time objective for the billing database?",
+   "category": "unanswerable",
+   "difficulty": "hard",
+   "split": "dev",
+   "answerable": false,
+   "expected_answer": "Not in the corpus: abstain.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [],
+   "stale_evidence": []
+  },
+  {
+   "qid": "U06",
+   "question": "How many dollars per year will the Snowflake contract cost?",
+   "category": "unanswerable",
+   "difficulty": "hard",
+   "split": "test",
+   "answerable": false,
+   "expected_answer": "Not in the corpus (only the 31 percent saving): abstain.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [],
+   "stale_evidence": []
+  },
+  {
+   "qid": "U07",
+   "question": "How many vacation days do employees get per year?",
+   "category": "unanswerable",
+   "difficulty": "hard",
+   "split": "dev",
+   "answerable": false,
+   "expected_answer": "Not in the corpus: abstain.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [],
+   "stale_evidence": []
+  },
+  {
+   "qid": "U08",
+   "question": "What was the error rate during INC-9418?",
+   "category": "unanswerable",
+   "difficulty": "hard",
+   "split": "dev",
+   "answerable": false,
+   "expected_answer": "Not in the corpus: abstain.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [],
+   "stale_evidence": []
+  },
+  {
+   "qid": "U09",
+   "question": "Which dental insurance provider does Northwind use?",
+   "category": "unanswerable",
+   "difficulty": "hard",
+   "split": "test",
+   "answerable": false,
+   "expected_answer": "Not in the corpus: abstain.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [],
+   "stale_evidence": []
+  },
+  {
+   "qid": "U10",
+   "question": "Who from Legal approved the Beacon Logs contract?",
+   "category": "unanswerable",
+   "difficulty": "hard",
+   "split": "dev",
+   "answerable": false,
+   "expected_answer": "Not in the corpus: abstain.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [],
+   "stale_evidence": []
+  },
+  {
+   "qid": "U11",
+   "question": "When will the Kubernetes node pools be upgraded to version 1.32?",
+   "category": "unanswerable",
+   "difficulty": "hard",
+   "split": "dev",
+   "answerable": false,
+   "expected_answer": "Not in the corpus: abstain.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [],
+   "stale_evidence": []
+  },
+  {
+   "qid": "U12",
+   "question": "What is the rate limit for DELETE /v1/orders?",
+   "category": "unanswerable",
+   "difficulty": "hard",
+   "split": "test",
+   "answerable": false,
+   "expected_answer": "Not in the corpus: abstain.",
+   "user_groups": [
+    "all"
+   ],
+   "filters": {},
+   "evidence": [],
+   "stale_evidence": []
+  }
+ ]
+}

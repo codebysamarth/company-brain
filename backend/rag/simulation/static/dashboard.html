@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAG Ingestion Simulation Sandbox</title>
+<style>
+  :root {
+    --bg: #0f1420; --panel: #161d2e; --panel-2: #1c2438; --border: #2a3348;
+    --text: #e7ebf3; --muted: #93a0bd; --accent: #5b8def; --accent-2: #7ee0c3;
+    --warn: #f0b64c; --bad: #ef6b6b; --good: #52c785;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 14px;
+  }
+  header {
+    padding: 18px 24px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  }
+  header h1 { font-size: 17px; margin: 0; font-weight: 600; }
+  header .sub { color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .key-box { display: flex; gap: 8px; align-items: center; }
+  .key-box input { width: 220px; }
+  main { padding: 20px 24px 60px; max-width: 1280px; margin: 0 auto; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-bottom: 22px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 16px 18px;
+  }
+  .card h2 { font-size: 14px; margin: 0 0 12px; display: flex; align-items: center; justify-content: space-between; }
+  .card h2 .badge { font-weight: 500; font-size: 11px; color: var(--muted); }
+  .stat-row { display: flex; gap: 18px; margin-bottom: 12px; }
+  .stat { flex: 1; }
+  .stat .n { font-size: 22px; font-weight: 700; }
+  .stat .l { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; }
+  label { display: block; font-size: 11px; color: var(--muted); margin: 8px 0 4px; }
+  input[type=number], input[type=text], input[type=url], select {
+    width: 100%; background: var(--panel-2); border: 1px solid var(--border); color: var(--text);
+    padding: 7px 9px; border-radius: 6px; font-size: 13px;
+  }
+  input[type=range] { width: 100%; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .btn {
+    background: var(--accent); border: none; color: white; padding: 8px 14px; border-radius: 7px;
+    font-size: 13px; cursor: pointer; font-weight: 600;
+  }
+  .btn.secondary { background: var(--panel-2); border: 1px solid var(--border); color: var(--text); }
+  .btn.small { padding: 5px 10px; font-size: 12px; }
+  .btn:disabled { opacity: .5; cursor: not-allowed; }
+  .btn-row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; align-items: center; }
+  .toggle { display: flex; align-items: center; gap: 8px; margin: 10px 0 4px; }
+  .toggle input { width: 34px; height: 18px; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+  .pill.on { background: rgba(82,199,133,.15); color: var(--good); }
+  .pill.off { background: rgba(147,160,189,.15); color: var(--muted); }
+  section.block { margin-bottom: 26px; }
+  section.block > h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 0 0 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 11px; text-transform: uppercase; }
+  tr:hover td { background: rgba(255,255,255,.02); }
+  .tabs { display: flex; gap: 6px; margin-bottom: 10px; }
+  .tabs button {
+    background: var(--panel-2); border: 1px solid var(--border); color: var(--muted);
+    padding: 6px 12px; border-radius: 6px 6px 0 0; cursor: pointer; font-size: 12.5px;
+  }
+  .tabs button.active { color: var(--text); background: var(--panel); border-bottom-color: var(--panel); }
+  .thumb { width: 46px; height: 30px; object-fit: cover; border-radius: 4px; border: 1px solid var(--border); }
+  .muted { color: var(--muted); }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; }
+  .toast {
+    position: fixed; bottom: 18px; right: 18px; background: var(--panel-2); border: 1px solid var(--border);
+    padding: 10px 16px; border-radius: 8px; font-size: 12.5px; opacity: 0; transform: translateY(8px);
+    transition: all .25s; pointer-events: none; max-width: 360px;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+  .toast.err { border-color: var(--bad); color: var(--bad); }
+  .status-code { font-weight: 700; }
+  .status-code.ok { color: var(--good); }
+  .status-code.bad { color: var(--bad); }
+  .empty { color: var(--muted); padding: 14px 0; text-align: center; font-size: 12.5px; }
+  .flex-between { display:flex; align-items:center; justify-content:space-between; gap: 10px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>RAG Ingestion Simulation Sandbox</h1>
+    <div class="sub">Simulated email / Slack / ticketing sources &rarr; output endpoints for the Data Ingestion &amp; RAG pipeline</div>
+  </div>
+  <div class="key-box">
+    <label style="margin:0">X-API-Key</label>
+    <input id="apiKey" type="text" placeholder="sandbox-local-key" />
+    <button class="btn secondary small" onclick="saveKey()">Save</button>
+    <span id="authState" class="pill off">unverified</span>
+  </div>
+</header>
+
+<main>
+
+  <section class="block">
+    <h3>Source control</h3>
+    <div class="grid" id="sourceCards"></div>
+  </section>
+
+  <section class="block">
+    <div class="grid">
+      <div class="card">
+        <h2>Pipeline export (bridge)</h2>
+        <div class="stat-row">
+          <div class="stat"><div class="n" id="totalPending">—</div><div class="l">pending across all sources</div></div>
+        </div>
+        <label>Target ingestion URL (blank = built-in mock receiver)</label>
+        <input id="targetUrl" type="url" placeholder="http://localhost:8000/mock-ingestion/api/v1/documents" />
+        <div class="row2">
+          <div>
+            <label>Limit</label>
+            <input id="exportLimit" type="number" value="200" min="1" max="5000" />
+          </div>
+          <div class="toggle" style="margin-top:22px">
+            <input type="checkbox" id="dryRun" /> <label style="margin:0" for="dryRun">Dry run (don't push, don't mark exported)</label>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn" onclick="runExportBatch()">Run batch export now</button>
+          <button class="btn secondary" onclick="loadPendingPreview()">Preview /bridge/pending</button>
+        </div>
+        <div class="toggle" style="margin-top:16px;border-top:1px solid var(--border);padding-top:12px">
+          <input type="checkbox" id="autoExportEnabled" onchange="updateAutoExport()" /> <label style="margin:0" for="autoExportEnabled">Auto-run every</label>
+          <input type="number" id="autoExportHours" value="24" min="1" style="width:60px" onchange="updateAutoExport()" /> <span class="muted">hours</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Danger zone</h2>
+        <p class="muted" style="margin-top:0">Wipes generated email/Slack/ticket records and logs. Personas (the simulated employees) are kept by default so identities stay stable across resets.</p>
+        <div class="toggle"><input type="checkbox" id="keepPersonas" checked /> <label style="margin:0" for="keepPersonas">Keep persona pool</label></div>
+        <div class="btn-row"><button class="btn secondary" style="background:rgba(239,107,107,.15);color:var(--bad);border-color:var(--bad)" onclick="resetAll()">Reset simulated data</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h3>Data browser</h3>
+    <div class="card">
+      <div class="tabs">
+        <button class="active" onclick="switchTab('email')">Email</button>
+        <button onclick="switchTab('slack')">Slack</button>
+        <button onclick="switchTab('tickets')">Tickets</button>
+        <button onclick="switchTab('inbox')">Mock ingestion inbox</button>
+      </div>
+      <div id="tabContent"><div class="empty">Loading&hellip;</div></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="grid">
+      <div class="card">
+        <div class="flex-between"><h2 style="margin:0">Export log</h2></div>
+        <div id="exportLogTable"><div class="empty">No exports yet</div></div>
+      </div>
+      <div class="card">
+        <div class="flex-between"><h2 style="margin:0">Chaos events</h2></div>
+        <div id="chaosLogTable"><div class="empty">No chaos events yet</div></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const SOURCES = [
+  {key: 'email', label: 'Email'},
+  {key: 'messaging', label: 'Slack'},
+  {key: 'ticketing', label: 'Tickets'},
+];
+
+function apiKey() { return localStorage.getItem('sim_api_key') || ''; }
+function saveKey() {
+  localStorage.setItem('sim_api_key', document.getElementById('apiKey').value.trim());
+  refreshStatus();
+}
+document.getElementById('apiKey').value = apiKey();
+
+function toast(msg, isErr) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (isErr ? ' err' : '');
+  setTimeout(() => t.className = 'toast', 2600);
+}
+
+async function api(path, opts = {}) {
+  opts.headers = Object.assign({'X-API-Key': apiKey(), 'Content-Type': 'application/json'}, opts.headers || {});
+  const res = await fetch(path, opts);
+  if (!res.ok) {
+    let detail = res.statusText;
+    try { detail = JSON.stringify((await res.json()).detail || detail); } catch (e) {}
+    throw new Error(`${res.status}: ${detail}`);
+  }
+  return res.status === 204 ? null : res.json();
+}
+
+function escapeHtml(s) {
+  return (s || '').toString().replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+// ---------------- source cards ----------------
+
+function sourceCardHtml(s) {
+  return `
+  <div class="card" id="card-${s.key}">
+    <h2>${s.label} <span class="badge" id="badge-${s.key}">—</span></h2>
+    <div class="stat-row">
+      <div class="stat"><div class="n" id="total-${s.key}">—</div><div class="l">total</div></div>
+      <div class="stat"><div class="n" id="pending-${s.key}">—</div><div class="l">pending export</div></div>
+    </div>
+    <div class="toggle">
+      <input type="checkbox" id="enabled-${s.key}" onchange="saveConfig('${s.key}')" />
+      <label style="margin:0" for="enabled-${s.key}">Continuous background generation</label>
+    </div>
+    <div class="row2">
+      <div><label>Interval (sec)</label><input type="number" id="interval-${s.key}" min="10" onchange="saveConfig('${s.key}')" /></div>
+      <div><label>Batch size (min–max)</label>
+        <div style="display:flex;gap:6px">
+          <input type="number" id="bmin-${s.key}" min="0" onchange="saveConfig('${s.key}')" />
+          <input type="number" id="bmax-${s.key}" min="1" onchange="saveConfig('${s.key}')" />
+        </div>
+      </div>
+    </div>
+    <label>Image probability: <span id="imgval-${s.key}">—</span></label>
+    <input type="range" id="img-${s.key}" min="0" max="1" step="0.05" onchange="saveConfig('${s.key}')" oninput="document.getElementById('imgval-${s.key}').textContent = this.value" />
+    <label>Chaos / failure rate: <span id="failval-${s.key}">—</span></label>
+    <input type="range" id="fail-${s.key}" min="0" max="1" step="0.05" onchange="saveConfig('${s.key}')" oninput="document.getElementById('failval-${s.key}').textContent = this.value" />
+    <div class="btn-row">
+      <input type="number" id="gencount-${s.key}" value="5" min="1" max="200" style="width:70px" />
+      <button class="btn small" onclick="generateNow('${s.key}')">Generate now</button>
+    </div>
+  </div>`;
+}
+
+document.getElementById('sourceCards').innerHTML = SOURCES.map(sourceCardHtml).join('');
+
+async function saveConfig(key) {
+  const body = {
+    enabled: document.getElementById(`enabled-${key}`).checked,
+    interval_seconds: parseInt(document.getElementById(`interval-${key}`).value || '300', 10),
+    batch_min: parseInt(document.getElementById(`bmin-${key}`).value || '1', 10),
+    batch_max: parseInt(document.getElementById(`bmax-${key}`).value || '4', 10),
+    image_probability: parseFloat(document.getElementById(`img-${key}`).value || '0.25'),
+    failure_rate: parseFloat(document.getElementById(`fail-${key}`).value || '0'),
+  };
+  try {
+    await api(`/control/${key}/config`, {method: 'PATCH', body: JSON.stringify(body)});
+    toast(`${key} config saved`);
+    refreshStatus();
+  } catch (e) { toast(e.message, true); }
+}
+
+async function generateNow(key) {
+  const count = parseInt(document.getElementById(`gencount-${key}`).value || '5', 10);
+  try {
+    const r = await api(`/control/${key}/generate`, {method: 'POST', body: JSON.stringify({count})});
+    toast(`${key}: generated ${r.created} record(s)`);
+    refreshStatus();
+    if (currentTab === (key === 'messaging' ? 'slack' : key)) loadTab(currentTab);
+  } catch (e) { toast(e.message, true); }
+}
+
+async function refreshStatus() {
+  try {
+    const s = await api('/control/status');
+    document.getElementById('authState').className = 'pill on';
+    document.getElementById('authState').textContent = 'authenticated';
+    let totalPending = 0;
+    for (const src of SOURCES) {
+      const d = s.sources[src.key] || {};
+      totalPending += d.pending_export || 0;
+      document.getElementById(`total-${src.key}`).textContent = d.total ?? '—';
+      document.getElementById(`pending-${src.key}`).textContent = d.pending_export ?? '—';
+      document.getElementById(`badge-${src.key}`).textContent = d.enabled ? 'auto-generating' : 'idle';
+      document.getElementById(`enabled-${src.key}`).checked = !!d.enabled;
+      document.getElementById(`interval-${src.key}`).value = d.interval_seconds ?? 300;
+      document.getElementById(`bmin-${src.key}`).value = d.batch_min ?? 1;
+      document.getElementById(`bmax-${src.key}`).value = d.batch_max ?? 4;
+      document.getElementById(`img-${src.key}`).value = d.image_probability ?? 0.25;
+      document.getElementById(`imgval-${src.key}`).textContent = d.image_probability ?? 0.25;
+      document.getElementById(`fail-${src.key}`).value = d.failure_rate ?? 0;
+      document.getElementById(`failval-${src.key}`).textContent = d.failure_rate ?? 0;
+    }
+    document.getElementById('totalPending').textContent = totalPending;
+  } catch (e) {
+    document.getElementById('authState').className = 'pill off';
+    document.getElementById('authState').textContent = 'unauthenticated';
+  }
+}
+
+// ---------------- bridge / export ----------------
+
+async function runExportBatch() {
+  const body = {
+    target_url: document.getElementById('targetUrl').value.trim() || null,
+    limit: parseInt(document.getElementById('exportLimit').value || '200', 10),
+    dry_run: document.getElementById('dryRun').checked,
+  };
+  try {
+    const r = await api('/bridge/export-batch', {method: 'POST', body: JSON.stringify(body)});
+    toast(`Export run: ${r.succeeded}/${r.attempted} succeeded${r.dry_run ? ' (dry run)' : ''}`);
+    refreshStatus();
+    loadExportLog();
+    if (currentTab === 'inbox') loadTab('inbox');
+  } catch (e) { toast(e.message, true); }
+}
+
+async function loadPendingPreview() {
+  try {
+    const r = await api('/bridge/pending?limit=5');
+    alert(JSON.stringify(r.documents, null, 2).slice(0, 4000));
+  } catch (e) { toast(e.message, true); }
+}
+
+async function updateAutoExport() {
+  const enabled = document.getElementById('autoExportEnabled').checked;
+  const hours = parseInt(document.getElementById('autoExportHours').value || '24', 10);
+  try {
+    await api(`/control/auto-export/config?enabled=${enabled}&interval_hours=${hours}`, {method: 'POST'});
+    toast(`Auto-export ${enabled ? 'enabled' : 'disabled'} (every ${hours}h)`);
+  } catch (e) { toast(e.message, true); }
+}
+
+async function resetAll() {
+  if (!confirm('Delete all generated email/Slack/ticket data and logs?')) return;
+  const keep = document.getElementById('keepPersonas').checked;
+  try {
+    await api(`/control/reset?keep_personas=${keep}`, {method: 'POST'});
+    toast('Simulated data reset');
+    refreshStatus(); loadTab(currentTab); loadExportLog(); loadChaosLog();
+  } catch (e) { toast(e.message, true); }
+}
+
+// ---------------- logs ----------------
+
+async function loadExportLog() {
+  try {
+    const rows = await api('/bridge/export-log?limit=20');
+    const el = document.getElementById('exportLogTable');
+    if (!rows.length) { el.innerHTML = '<div class="empty">No exports yet</div>'; return; }
+    el.innerHTML = `<table><thead><tr><th>Source</th><th>Record</th><th>Status</th><th>When</th></tr></thead><tbody>
+      ${rows.map(r => `<tr>
+        <td>${r.source_type}</td>
+        <td class="mono">${escapeHtml(r.source_record_id).slice(0,18)}</td>
+        <td class="status-code ${r.success ? 'ok' : 'bad'}">${r.http_status ?? 'ERR'}</td>
+        <td class="muted">${new Date(r.attempted_at).toLocaleString()}</td>
+      </tr>`).join('')}</tbody></table>`;
+  } catch (e) { /* likely unauthenticated; ignore */ }
+}
+
+async function loadChaosLog() {
+  try {
+    const rows = await api('/control/chaos-log?limit=20');
+    const el = document.getElementById('chaosLogTable');
+    if (!rows.length) { el.innerHTML = '<div class="empty">No chaos events yet</div>'; return; }
+    el.innerHTML = `<table><thead><tr><th>Source</th><th>Endpoint</th><th>Type</th><th>When</th></tr></thead><tbody>
+      ${rows.map(r => `<tr>
+        <td>${r.source_type}</td>
+        <td class="mono">${escapeHtml(r.endpoint)}</td>
+        <td class="status-code bad">${r.event_type}</td>
+        <td class="muted">${new Date(r.triggered_at).toLocaleString()}</td>
+      </tr>`).join('')}</tbody></table>`;
+  } catch (e) { /* ignore */ }
+}
+
+// ---------------- data browser tabs ----------------
+
+let currentTab = 'email';
+function switchTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  loadTab(tab);
+}
+
+async function loadTab(tab) {
+  const el = document.getElementById('tabContent');
+  el.innerHTML = '<div class="empty">Loading&hellip;</div>';
+  try {
+    if (tab === 'email') {
+      const rows = await api('/browse/email?limit=25');
+      el.innerHTML = !rows.length ? '<div class="empty">No email yet — generate some above.</div>' :
+        `<table><thead><tr><th>Subject</th><th>From</th><th>Sent</th><th>Exported</th><th>Images</th></tr></thead><tbody>
+        ${rows.map(m => `<tr>
+          <td>${escapeHtml(m.subject)}</td>
+          <td class="mono">${escapeHtml(m.from)}</td>
+          <td class="muted">${new Date(m.sent_at).toLocaleString()}</td>
+          <td>${m.exported ? '<span class="pill on">yes</span>' : '<span class="pill off">no</span>'}</td>
+          <td>${m.attachment_urls.map(u => `<img class="thumb" src="${u}">`).join(' ')}</td>
+        </tr>`).join('')}</tbody></table>`;
+    } else if (tab === 'slack') {
+      const rows = await api('/browse/slack?limit=25');
+      el.innerHTML = !rows.length ? '<div class="empty">No Slack messages yet — generate some above.</div>' :
+        `<table><thead><tr><th>Channel</th><th>Author</th><th>Text</th><th>Posted</th><th>Files</th></tr></thead><tbody>
+        ${rows.map(m => `<tr>
+          <td class="mono">#${escapeHtml(m.channel)}</td>
+          <td class="mono">${escapeHtml(m.author)}</td>
+          <td>${escapeHtml(m.text).slice(0,90)}</td>
+          <td class="muted">${new Date(m.posted_at).toLocaleString()}</td>
+          <td>${m.file_urls.map(u => `<img class="thumb" src="${u}">`).join(' ')}</td>
+        </tr>`).join('')}</tbody></table>`;
+    } else if (tab === 'tickets') {
+      const rows = await api('/browse/tickets?limit=25');
+      el.innerHTML = !rows.length ? '<div class="empty">No tickets yet — generate some above.</div>' :
+        `<table><thead><tr><th>#</th><th>Subject</th><th>Status</th><th>Priority</th><th>Comments</th><th>Exported</th></tr></thead><tbody>
+        ${rows.map(t => `<tr>
+          <td class="mono">${t.ticket_number}</td>
+          <td>${escapeHtml(t.subject)}</td>
+          <td>${t.status}</td>
+          <td>${t.priority}</td>
+          <td>${t.comment_count}</td>
+          <td>${t.exported ? '<span class="pill on">yes</span>' : '<span class="pill off">no</span>'}</td>
+        </tr>`).join('')}</tbody></table>`;
+    } else if (tab === 'inbox') {
+      const rows = await api('/mock-ingestion/inbox?limit=25');
+      el.innerHTML = !rows.length ? '<div class="empty">Nothing received by the mock ingestion endpoint yet.</div>' :
+        `<table><thead><tr><th>Task ID</th><th>Source</th><th>Title</th><th>Received</th></tr></thead><tbody>
+        ${rows.map(r => `<tr>
+          <td class="mono">${r.task_id.slice(0,8)}&hellip;</td>
+          <td>${r.source_type}</td>
+          <td>${escapeHtml(r.title || '')}</td>
+          <td class="muted">${new Date(r.received_at).toLocaleString()}</td>
+        </tr>`).join('')}</tbody></table>`;
+    }
+  } catch (e) {
+    el.innerHTML = `<div class="empty">Failed to load (${escapeHtml(e.message)})</div>`;
+  }
+}
+
+// ---------------- boot ----------------
+
+refreshStatus();
+loadTab('email');
+loadExportLog();
+loadChaosLog();
+setInterval(refreshStatus, 5000);
+setInterval(loadExportLog, 8000);
+setInterval(loadChaosLog, 8000);
+</script>
+
+</body>
+</html>

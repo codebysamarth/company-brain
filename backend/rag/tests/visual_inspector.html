@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sprint 3 - Document Transformation & Chunking Inspector</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    body {
+      background-color: #0f172a;
+      color: #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+    header {
+      padding: 12px 24px;
+      background-color: #1e293b;
+      border-bottom: 1px solid #334155;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      font-size: 1.1rem;
+      color: #38bdf8;
+      font-weight: 600;
+    }
+    header span {
+      font-size: 0.8rem;
+      color: #94a3b8;
+      background: #0f172a;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      border: 1px solid #334155;
+    }
+    .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      flex: 1;
+      height: calc(100vh - 53px);
+      overflow: hidden;
+    }
+    .panel {
+      padding: 20px;
+      overflow-y: auto;
+      height: 100%;
+    }
+    .panel-left {
+      border-right: 1px solid #334155;
+      background-color: #0f172a;
+    }
+    .panel-right {
+      background-color: #090d16;
+    }
+    h2 {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #94a3b8;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dropzone {
+      border: 2px dashed #334155;
+      border-radius: 8px;
+      padding: 36px 20px;
+      text-align: center;
+      background: #1e293b40;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      margin-bottom: 16px;
+    }
+    .dropzone:hover, .dropzone.dragover {
+      border-color: #38bdf8;
+      background: #1e293b80;
+    }
+    .dropzone input[type="file"] {
+      display: none;
+    }
+    .btn-browse {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 8px 18px;
+      background-color: #0284c7;
+      color: white;
+      font-size: 0.85rem;
+      font-weight: 500;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-browse:hover {
+      background-color: #0369a1;
+    }
+    .file-meta {
+      background: #1e293b;
+      border-radius: 6px;
+      padding: 12px;
+      font-size: 0.82rem;
+      margin-bottom: 16px;
+      border: 1px solid #334155;
+      display: none;
+    }
+    .raw-preview {
+      width: 100%;
+      height: 380px;
+      background: #020617;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 12px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.8rem;
+      line-height: 1.4;
+      resize: vertical;
+      outline: none;
+    }
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 70%;
+      color: #64748b;
+      text-align: center;
+    }
+    .doc-summary {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .summary-row {
+      display: flex;
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+    }
+    .summary-label {
+      width: 130px;
+      color: #94a3b8;
+      font-weight: 500;
+    }
+    .summary-value {
+      flex: 1;
+      color: #f1f5f9;
+      word-break: break-all;
+    }
+    .hash-badge {
+      font-family: Consolas, monospace;
+      color: #38bdf8;
+      background: #0f172a;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.78rem;
+    }
+    .badge-bar {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .badge {
+      background: #0f172a;
+      border: 1px solid #334155;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      color: #cbd5e1;
+    }
+    .badge strong {
+      color: #38bdf8;
+    }
+    .chunk-card {
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-left: 4px solid #38bdf8;
+      border-radius: 6px;
+      padding: 14px;
+      margin-bottom: 14px;
+      transition: border-color 0.15s;
+    }
+    .chunk-card.modality-image_derived {
+      border-left-color: #ec4899;
+      background: #181324;
+    }
+    .chunk-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.75rem;
+    }
+    .chunk-title {
+      font-weight: 600;
+      color: #f8fafc;
+    }
+    .chunk-tags {
+      display: flex;
+      gap: 6px;
+    }
+    .tag {
+      padding: 2px 8px;
+      border-radius: 9999px;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+    .tag-text { background: #0369a133; color: #38bdf8; }
+    .tag-img { background: #be185d33; color: #f472b6; }
+    .tag-tokens { background: #334155; color: #cbd5e1; }
+    .chunk-body {
+      font-size: 0.83rem;
+      line-height: 1.5;
+      color: #cbd5e1;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .image-ref-card {
+      background: #181324;
+      border: 1px solid #372549;
+      border-radius: 6px;
+      padding: 10px;
+      margin-top: 8px;
+      font-size: 0.8rem;
+    }
+    .image-ref-card strong { color: #f472b6; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Sprint 3 - Document Transformation & Token Chunking Inspector</h1>
+    <span>Checkpoint A Inspector</span>
+  </header>
+
+  <div class="container">
+    <!-- LEFT PANEL: INPUT -->
+    <div class="panel panel-left">
+      <h2>1. Input Document</h2>
+
+      <div class="dropzone" id="dropzone">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" style="margin: 0 auto 10px auto; display: block;">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="17 8 12 3 7 8"></polyline>
+          <line x1="12" y1="3" x2="12" y2="15"></line>
+        </svg>
+        <p style="font-size: 0.9rem; color: #cbd5e1;">Drag and drop document here, or browse from device</p>
+        <label class="btn-browse" for="fileInput">Browse Documents</label>
+        <input type="file" id="fileInput" accept=".md,.html,.htm,.txt,.json" />
+      </div>
+
+      <div class="file-meta" id="fileMeta">
+        <div><strong>Name:</strong> <span id="metaName">-</span></div>
+        <div><strong>Size:</strong> <span id="metaSize">-</span> | <strong>Type:</strong> <span id="metaType">-</span></div>
+      </div>
+
+      <label style="display: block; font-size: 0.8rem; color: #94a3b8; margin-bottom: 6px;">
+        Raw Content Preview (Editable for live testing):
+      </label>
+      <textarea class="raw-preview" id="rawContent" placeholder="Select a document or type/paste raw markdown or HTML here to trigger live transformation & chunking..."></textarea>
+    </div>
+
+    <!-- RIGHT PANEL: OUTPUT -->
+    <div class="panel panel-right">
+      <h2>2. Sprint 3 Pipeline Output</h2>
+
+      <div id="emptyState" class="empty-state">
+        <p>No document loaded yet.</p>
+        <p style="font-size: 0.8rem; margin-top: 6px;">Browse or drag a document on the left to see live transformed metadata, SHA-256 hash, and generated chunks.</p>
+      </div>
+
+      <div id="outputContent" style="display: none;">
+        <!-- Document Summary -->
+        <div class="doc-summary">
+          <div class="summary-row">
+            <span class="summary-label">Document ID:</span>
+            <span class="summary-value" id="outDocId">-</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">Inferred Title:</span>
+            <span class="summary-value" id="outTitle" style="font-weight: 600; color: #38bdf8;">-</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">SHA-256 Hash:</span>
+            <span class="summary-value"><span class="hash-badge" id="outHash">-</span></span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">Content Stats:</span>
+            <span class="summary-value" id="outStats">-</span>
+          </div>
+
+          <div class="badge-bar">
+            <div class="badge">Total Chunks: <strong id="outTotalChunks">0</strong></div>
+            <div class="badge">Chunk Limit: <strong>512 tokens</strong></div>
+            <div class="badge">Overlap: <strong>50 tokens</strong></div>
+            <div class="badge">Images: <strong id="outImagesCount">0</strong></div>
+          </div>
+        </div>
+
+        <!-- Chunks List -->
+        <h3 style="font-size: 0.9rem; color: #94a3b8; margin-bottom: 12px; text-transform: uppercase;">
+          Generated Chunks
+        </h3>
+        <div id="chunksList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // -------------------------------------------------------------
+    // SPRINT 3 ALGORITHM ENGINE (Client-side mirror of Transformation & TokenChunker)
+    // -------------------------------------------------------------
+
+    // 1. SHA-256 Hash via Web Crypto API (Identical to Python hashlib.sha256)
+    async function computeSha256(text) {
+      const msgBuffer = new TextEncoder().encode(text);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    // 2. cl100k_base Token Estimator (~1 token per 3.8 English characters or word breaks)
+    function estimateTokens(text) {
+      if (!text || !text.trim()) return 0;
+      // Regex approximating cl100k_base tokenizer rules
+      const tokens = text.match(/[\w]+|[^\s\w]|\s+/g) || [];
+      return Math.max(1, Math.round(tokens.length * 0.85));
+    }
+
+    // 3. HTML Cleaning & Image Extraction
+    function cleanHtml(rawHtml) {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(rawHtml, 'text/html');
+
+      // Extract images first
+      const images = [];
+      const imgElements = doc.querySelectorAll('img');
+      imgElements.forEach(img => {
+        const src = img.getAttribute('src') || '';
+        const alt = img.getAttribute('alt') || '';
+        const title = img.getAttribute('title') || '';
+        let caption = title;
+        const figure = img.closest('figure');
+        if (figure) {
+          const figcap = figure.querySelector('figcaption');
+          if (figcap) caption = figcap.textContent.trim();
+        }
+        const parent = img.closest('p, div, section, article');
+        const context = parent ? parent.textContent.replace(/\s+/g, ' ').trim() : null;
+        images.push({ url: src, alt_text: alt, caption: caption, surrounding_context: context });
+      });
+
+      // Remove boilerplates
+      const removeTags = ['script', 'style', 'nav', 'header', 'footer', 'aside', 'svg', 'form', 'noscript', 'iframe'];
+      removeTags.forEach(tag => {
+        doc.querySelectorAll(tag).forEach(el => el.remove());
+      });
+
+      const bodyText = doc.body ? doc.body.textContent.replace(/\s+/g, ' ').trim() : '';
+      return { bodyText, images };
+    }
+
+    // 4. Markdown Cleaning
+    function cleanMarkdown(rawMd) {
+      let text = rawMd;
+      text = text.replace(/^[ \t]*[-*_]{3,}[ \t]*$/gm, ''); // Horizontal rules
+      text = text.replace(/^#{1,6}\s+/gm, ''); // Headings
+      text = text.replace(/!\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, ''); // Strip Wiki/Obsidian image embeds
+      text = text.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1'); // Links
+      text = text.replace(/!\[([^\]]*)\]\([^)]+\)/g, '$1'); // Images
+      text = text.replace(/<[^>]+>/g, ''); // Strip inline HTML tags (<mark>, <span>, etc.)
+      text = text.replace(/(\*\*|__)(.*?)\1/g, '$2'); // Bold
+      text = text.replace(/(\*|_)(.*?)\1/g, '$2'); // Italic
+      text = text.replace(/`([^`]+)`/g, '$1'); // Inline code
+      text = text.replace(/^[ \t]*>\s?/gm, ''); // Blockquotes
+      text = text.replace(/^[ \t]*[•▪▫◦‣\*\-\+]\s+/gm, ''); // Lists and bullet symbols (•, -, *)
+      text = text.replace(/^[ \t]*\d+\.\s+/gm, ''); // Numbered lists
+      text = text.replace(/^```[a-zA-Z0-9_-]*$/gm, ''); // Fences
+      return text.split('\n').map(l => l.trim()).filter(Boolean).join('\n');
+    }
+
+    // 5. Abbreviation-Safe Sentence Splitting
+    function splitIntoSentences(text) {
+      if (!text || !text.trim()) return [];
+      let t = text.trim();
+      // Protect decimals
+      t = t.replace(/(?<=\d)\.(?=\d)/g, '__DOT__');
+      // Protect common abbreviations
+      t = t.replace(/\b(Dr|Mr|Mrs|Ms|Prof|Inc|Corp|Ltd|Jr|Sr|vs|etc)\./gi, '$1__DOT__');
+      // Protect multi-dot acronyms & initials
+      t = t.replace(/\b([A-Za-z])\.(?=[A-Za-z]\.|\s+[A-Z]|\s+[a-z])/g, '$1__DOT__');
+      t = t.replace(/__DOT__([A-Za-z])\./g, '__DOT__$1__DOT__');
+
+      const raw = t.split(/(?<=[.!?])\s+/);
+      return raw.map(s => s.replace(/__DOT__/g, '.').trim()).filter(Boolean);
+    }
+
+    // 6. Token Chunking Engine
+    function chunkDocument(docId, bodyText, images, chunkSize = 512, chunkOverlap = 50) {
+      const allChunks = [];
+      const totalTokens = estimateTokens(bodyText);
+
+      if (bodyText.trim()) {
+        if (totalTokens <= chunkSize) {
+          allChunks.push({
+            chunk_id: `${docId}_chunk_0`,
+            chunk_index: 0,
+            text: bodyText.trim(),
+            modality: 'text',
+            token_count: totalTokens,
+            char_offset: 0
+          });
+        } else {
+          const sentences = splitIntoSentences(bodyText);
+          const sentenceTokens = sentences.map(s => estimateTokens(s));
+          const n = sentences.length;
+
+          let startIdx = 0;
+          let counter = 0;
+
+          while (startIdx < n) {
+            let endIdx = startIdx;
+            let windowTokens = 0;
+
+            while (endIdx < n && (windowTokens + sentenceTokens[endIdx]) <= chunkSize) {
+              windowTokens += sentenceTokens[endIdx];
+              endIdx++;
+            }
+
+            if (endIdx === startIdx) {
+              endIdx = startIdx + 1;
+              windowTokens = sentenceTokens[startIdx];
+            }
+
+            const chunkText = sentences.slice(startIdx, endIdx).join(' ');
+            const actualTokens = estimateTokens(chunkText);
+            const offset = bodyText.indexOf(sentences[startIdx]);
+
+            allChunks.push({
+              chunk_id: `${docId}_chunk_${counter}`,
+              chunk_index: counter,
+              text: chunkText,
+              modality: 'text',
+              token_count: actualTokens,
+              char_offset: offset >= 0 ? offset : 0
+            });
+            counter++;
+
+            if (endIdx >= n) break;
+
+            let nextStart = endIdx - 1;
+            let overlapTokens = sentenceTokens[nextStart];
+            while (nextStart > startIdx && (overlapTokens + sentenceTokens[nextStart - 1]) <= chunkOverlap) {
+              nextStart--;
+              overlapTokens += sentenceTokens[nextStart];
+            }
+
+            if (nextStart <= startIdx) nextStart = startIdx + 1;
+            startIdx = nextStart;
+          }
+        }
+      }
+
+      // Add image-derived chunks
+      images.forEach(img => {
+        const parts = [];
+        if (img.alt_text) parts.push(`Image: ${img.alt_text}`);
+        if (img.caption) parts.push(`Caption: ${img.caption}`);
+        if (img.surrounding_context) parts.push(`Context: ${img.surrounding_context}`);
+        if (img.url) parts.push(`URL: ${img.url}`);
+
+        if (parts.length > 0) {
+          const imgText = parts.join(' | ');
+          allChunks.push({
+            chunk_id: `${docId}_img_${allChunks.length}`,
+            chunk_index: allChunks.length,
+            text: imgText,
+            modality: 'image_derived',
+            token_count: estimateTokens(imgText),
+            char_offset: 0
+          });
+        }
+      });
+
+      // Update total_chunks and indexes
+      const totalCount = allChunks.length;
+      allChunks.forEach((c, i) => {
+        c.chunk_index = i;
+        c.total_chunks = totalCount;
+      });
+
+      return allChunks;
+    }
+
+    // -------------------------------------------------------------
+    // UI CONTROLLER & EVENT LISTENERS
+    // -------------------------------------------------------------
+    const fileInput = document.getElementById('fileInput');
+    const dropzone = document.getElementById('dropzone');
+    const rawContent = document.getElementById('rawContent');
+    const fileMeta = document.getElementById('fileMeta');
+    const metaName = document.getElementById('metaName');
+    const metaSize = document.getElementById('metaSize');
+    const metaType = document.getElementById('metaType');
+
+    const emptyState = document.getElementById('emptyState');
+    const outputContent = document.getElementById('outputContent');
+    const outDocId = document.getElementById('outDocId');
+    const outTitle = document.getElementById('outTitle');
+    const outHash = document.getElementById('outHash');
+    const outStats = document.getElementById('outStats');
+    const outTotalChunks = document.getElementById('outTotalChunks');
+    const outImagesCount = document.getElementById('outImagesCount');
+    const chunksList = document.getElementById('chunksList');
+
+    let currentDocId = 'doc-input';
+
+    async function processContent(content, filename = 'document.md') {
+      if (!content || !content.trim()) {
+        emptyState.style.display = 'flex';
+        outputContent.style.display = 'none';
+        return;
+      }
+
+      currentDocId = filename.replace(/\.[^/.]+$/, "").replace(/\s+/g, '_');
+      const isHtml = /<html|<body|<div|<p>/i.test(content);
+
+      let bodyText = '';
+      let images = [];
+
+      if (isHtml) {
+        const res = cleanHtml(content);
+        bodyText = res.bodyText;
+        images = res.images;
+      } else {
+        bodyText = cleanMarkdown(content);
+        // Extract standard markdown images ![alt](url)
+        const mdImgRegex = /!\[([^\]]*)\]\(([^)]+)\)/g;
+        let match;
+        while ((match = mdImgRegex.exec(content)) !== null) {
+          images.push({ alt_text: match[1], url: match[2], caption: null, surrounding_context: null });
+        }
+        // Extract wiki/obsidian images ![[image.jpg]] or ![[image.jpg|alt]]
+        const wikiImgRegex = /!\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g;
+        while ((match = wikiImgRegex.exec(content)) !== null) {
+          images.push({ alt_text: (match[2] || match[1]).trim(), url: match[1].trim(), caption: null, surrounding_context: null });
+        }
+      }
+
+      const hash = await computeSha256(bodyText);
+      const chunks = chunkDocument(currentDocId, bodyText, images, 512, 50);
+
+      // Infer title
+      const lines = bodyText.split('\n').filter(Boolean);
+      const title = lines[0] ? lines[0].substring(0, 80) : filename;
+
+      // Update UI
+      emptyState.style.display = 'none';
+      outputContent.style.display = 'block';
+
+      outDocId.textContent = currentDocId;
+      outTitle.textContent = title;
+      outHash.textContent = hash;
+      outStats.textContent = `${bodyText.length.toLocaleString()} characters | ~${estimateTokens(bodyText).toLocaleString()} tokens`;
+      outTotalChunks.textContent = chunks.length;
+      outImagesCount.textContent = images.length;
+
+      // Render Chunks
+      chunksList.innerHTML = '';
+      chunks.forEach(chunk => {
+        const card = document.createElement('div');
+        card.className = `chunk-card modality-${chunk.modality}`;
+
+        const isImg = chunk.modality === 'image_derived';
+        const tagClass = isImg ? 'tag-img' : 'tag-text';
+        const tagLabel = isImg ? 'IMAGE DERIVED' : 'TEXT';
+
+        card.innerHTML = `
+          <div class="chunk-header">
+            <span class="chunk-title">#${chunk.chunk_index + 1} of ${chunk.total_chunks} (${chunk.chunk_id})</span>
+            <div class="chunk-tags">
+              <span class="tag ${tagClass}">${tagLabel}</span>
+              <span class="tag tag-tokens">~${chunk.token_count} tokens</span>
+              <span class="tag tag-tokens">Offset: ${chunk.char_offset}</span>
+            </div>
+          </div>
+          <div class="chunk-body">${escapeHtml(chunk.text)}</div>
+        `;
+        chunksList.appendChild(card);
+      });
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+    }
+
+    function handleFile(file) {
+      if (!file) return;
+      metaName.textContent = file.name;
+      metaSize.textContent = `${(file.size / 1024).toFixed(1)} KB`;
+      metaType.textContent = file.type || 'text/plain';
+      fileMeta.style.display = 'block';
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const text = e.target.result;
+        rawContent.value = text;
+        processContent(text, file.name);
+      };
+      reader.readAsText(file);
+    }
+
+    // Event Listeners
+    fileInput.addEventListener('change', (e) => handleFile(e.target.files[0]));
+
+    dropzone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropzone.classList.add('dragover');
+    });
+
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('dragover');
+      if (e.dataTransfer.files.length > 0) {
+        handleFile(e.dataTransfer.files[0]);
+      }
+    });
+
+    rawContent.addEventListener('input', () => {
+      processContent(rawContent.value, metaName.textContent !== '-' ? metaName.textContent : 'manual_input.md');
+    });
+  </script>
+</body>
+</html>
